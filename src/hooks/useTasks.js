@@ -3,9 +3,17 @@ import toast from 'react-hot-toast'
 import {
   createTask,
   deleteTask,
+  listDashboardTasks,
   listTasks,
   updateTask,
 } from '../api/tasks.js'
+
+export function useDashboardTasks() {
+  return useQuery({
+    queryKey: ['tasks', 'dashboard'],
+    queryFn: listDashboardTasks,
+  })
+}
 
 export function useTasks(projectId) {
   return useQuery({
@@ -22,6 +30,7 @@ export function useCreateTask(projectId) {
     mutationFn: createTask,
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['tasks', projectId] })
+      queryClient.invalidateQueries({ queryKey: ['tasks', 'dashboard'] })
       toast.success('Tugas ditambahkan.')
     },
     onError: (err) => {
@@ -37,6 +46,8 @@ export function useUpdateTask(projectId) {
     mutationFn: ({ id, ...updates }) => updateTask(id, updates),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['tasks', projectId] })
+      queryClient.invalidateQueries({ queryKey: ['tasks', 'dashboard'] })
+      queryClient.invalidateQueries({ queryKey: ['stats'] })
       toast.success('Tugas diperbarui.')
     },
     onError: (err) => {
@@ -52,6 +63,8 @@ export function useDeleteTask(projectId) {
     mutationFn: deleteTask,
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['tasks', projectId] })
+      queryClient.invalidateQueries({ queryKey: ['tasks', 'dashboard'] })
+      queryClient.invalidateQueries({ queryKey: ['stats'] })
       toast.success('Tugas dihapus.')
     },
     onError: (err) => {
@@ -88,6 +101,8 @@ export function useMoveTask(projectId) {
     },
     onSettled: () => {
       queryClient.invalidateQueries({ queryKey: ['tasks', projectId] })
+      queryClient.invalidateQueries({ queryKey: ['tasks', 'dashboard'] })
+      queryClient.invalidateQueries({ queryKey: ['stats'] })
     },
   })
 }

@@ -9,6 +9,7 @@ import RegisterPage from './pages/RegisterPage.jsx'
 import DashboardPage from './pages/DashboardPage.jsx'
 import ProjectsPage from './pages/ProjectsPage.jsx'
 import ProjectBoardPage from './pages/ProjectBoardPage.jsx'
+import StatsPage from './pages/StatsPage.jsx'
 import SettingsPage from './pages/SettingsPage.jsx'
 import NotFoundPage from './pages/NotFoundPage.jsx'
 
@@ -32,17 +33,6 @@ function PublicOnlyRoute() {
   return user ? <Navigate to="/" replace /> : <Outlet />
 }
 
-function PhasePlaceholderPage({ title, phase }) {
-  return (
-    <div className="space-y-2">
-      <h1 className="text-2xl font-semibold">{title}</h1>
-      <p className="text-sm text-slate-500 dark:text-slate-400">
-        Halaman ini akan dibangun pada {phase}.
-      </p>
-    </div>
-  )
-}
-
 export default function App() {
   return (
     <Routes>
@@ -60,12 +50,7 @@ export default function App() {
           <Route path="/dashboard" element={<DashboardPage />} />
           <Route path="/projects" element={<ProjectsPage />} />
           <Route path="/projects/:projectId" element={<ProjectBoardPage />} />
-          <Route
-            path="/stats"
-            element={
-              <PhasePlaceholderPage title="Statistik" phase="Phase 7" />
-            }
-          />
+          <Route path="/stats" element={<StatsPage />} />
           <Route path="/settings" element={<SettingsPage />} />
         </Route>
       </Route>

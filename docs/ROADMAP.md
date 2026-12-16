@@ -176,14 +176,14 @@
 **Tujuan**: ringkasan dan grafik. (PRD F-09, F-10)
 
 **Tugas**
-- [ ] `api/stats.js` memakai `supabase.rpc(...)` ke fungsi di `schema.sql`: `getDailyFocus(days)` → `get_daily_focus({ p_days, p_tz })`, `getFocusByProject(days)` → `get_focus_by_project({ p_days })`, `getCompletedCount(days)` → `get_completed_count({ p_days })`, `getStreak()` → `get_streak({ p_tz })`. Gunakan `p_tz: 'Asia/Jakarta'`.
-- [ ] `hooks/useStats.js` dengan query key sesuai `ARCHITECTURE.md` bagian 5.
-- [ ] `StatCard.jsx` (angka besar + label).
-- [ ] `DashboardPage.jsx`: sapaan (nama dari email atau metadata), jumlah tugas deadline hari ini, jumlah terlambat, total fokus hari ini, streak, daftar 5 tugas berstatus Doing.
-- [ ] `FocusChart.jsx` (BarChart recharts, 7 hari) dan `ProjectFocusChart.jsx` (pie/donut atau bar horizontal per proyek, warna sesuai warna proyek).
-- [ ] `StatsPage.jsx`: gabungkan grafik + total tugas selesai minggu ini.
-- [ ] Setelah sesi fokus tersimpan atau tugas dipindah ke Done: invalidate `['stats', ...]`.
-- [ ] State kosong untuk pengguna baru ("Mulai sesi fokus pertamamu").
+- [x] `api/stats.js` memakai `supabase.rpc(...)` ke fungsi di `schema.sql`: `getDailyFocus(days)` → `get_daily_focus({ p_days, p_tz })`, `getFocusByProject(days)` → `get_focus_by_project({ p_days })`, `getCompletedCount(days)` → `get_completed_count({ p_days })`, `getStreak()` → `get_streak({ p_tz })`. Gunakan `p_tz: 'Asia/Jakarta'`.
+- [x] `hooks/useStats.js` dengan query key sesuai `ARCHITECTURE.md` bagian 5.
+- [x] `StatCard.jsx` (angka besar + label).
+- [x] `DashboardPage.jsx`: sapaan (nama dari email atau metadata), jumlah tugas deadline hari ini, jumlah terlambat, total fokus hari ini, streak, daftar 5 tugas berstatus Doing.
+- [x] `FocusChart.jsx` (BarChart recharts, 7 hari) dan `ProjectFocusChart.jsx` (pie/donut atau bar horizontal per proyek, warna sesuai warna proyek).
+- [x] `StatsPage.jsx`: gabungkan grafik + total tugas selesai minggu ini.
+- [x] Setelah sesi fokus tersimpan atau tugas dipindah ke Done: invalidate `['stats', ...]`.
+- [x] State kosong untuk pengguna baru ("Mulai sesi fokus pertamamu").
 
 **Definition of Done**
 - Angka di Dashboard dan grafik cocok dengan data di tabel (cek manual dengan 2–3 sesi uji).

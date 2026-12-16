@@ -77,3 +77,16 @@ Semua perubahan penting pada proyek FocusBoard dicatat di file ini.
 ### Changed
 - Membungkus aplikasi dengan `FocusTimerProvider` di `src/main.jsx`.
 - Memasang `FocusBar` di `AppLayout.jsx`, `FocusButton` di `TaskModal.jsx`, dan menghubungkan `/settings` ke `SettingsPage.jsx` di `src/App.jsx`.
+
+## [Phase 7] - 2026-12-16
+### Added
+- `src/api/stats.js` (`getDailyFocus`, `getFocusByProject`, `getCompletedCount`, `getStreak`) menggunakan `supabase.rpc` dengan `p_tz: 'Asia/Jakarta'`.
+- `src/hooks/useStats.js` (`useDailyFocus`, `useFocusByProject`, `useCompletedCount`, `useStreak`).
+- `listDashboardTasks` di `src/api/tasks.js` dan `useDashboardTasks` di `src/hooks/useTasks.js`.
+- Komponen statistik di `src/components/stats/`: `StatCard.jsx`, `FocusChart.jsx` (BarChart Recharts), dan `ProjectFocusChart.jsx` (PieChart/donut Recharts sesuai warna proyek).
+- `src/pages/StatsPage.jsx` beserta state kosong *"Mulai sesi fokus pertamamu"*.
+
+### Changed
+- Melengkapi `src/pages/DashboardPage.jsx` dengan sapaan, 4 `StatCard`, dan daftar 5 tugas berstatus `Doing`.
+- Memperbarui mutasi tugas di `src/hooks/useTasks.js` untuk ikut me-invalidate `['tasks', 'dashboard']` dan `['stats']`.
+- Menghubungkan `/stats` di `src/App.jsx` ke `StatsPage.jsx` dan menghapus `PhasePlaceholderPage`.

@@ -11,6 +11,17 @@ export async function listTasks(projectId) {
   return data
 }
 
+export async function listDashboardTasks() {
+  const { data, error } = await supabase
+    .from('tasks')
+    .select('*, projects(id, name, color)')
+    .neq('status', 'done')
+    .order('position', { ascending: true })
+
+  if (error) throw error
+  return data
+}
+
 export async function createTask({
   project_id,
   title,
