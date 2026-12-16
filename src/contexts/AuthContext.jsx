@@ -53,6 +53,7 @@ export function AuthProvider({ children }) {
 
   async function signOut() {
     const { error } = await supabase.auth.signOut()
+    localStorage.removeItem('focusboard.timer')
     queryClient.clear()
     if (error) throw error
   }

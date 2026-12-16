@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Outlet } from 'react-router-dom'
 import { CheckSquare, Menu } from 'lucide-react'
 import Sidebar from './Sidebar.jsx'
+import FocusBar from '../focus/FocusBar.jsx'
 
 export default function AppLayout() {
   const [sidebarOpen, setSidebarOpen] = useState(false)
@@ -28,7 +29,9 @@ export default function AppLayout() {
           </div>
         </header>
 
-        <main className="flex-1 w-full max-w-6xl mx-auto p-4 sm:p-6">
+        <FocusBar />
+
+        <main className="flex-1 w-full max-w-6xl mx-auto p-4 pb-20 sm:p-6 lg:pb-6">
           <Outlet />
         </main>
       </div>

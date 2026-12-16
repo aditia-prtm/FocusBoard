@@ -26,3 +26,10 @@ export function formatDue(dateStr) {
     locale: idLocale,
   })
 }
+
+export function formatMMSS(totalSeconds) {
+  const safe = Math.max(0, Math.floor(totalSeconds))
+  const mins = String(Math.floor(safe / 60)).padStart(2, '0')
+  const secs = String(safe % 60).padStart(2, '0')
+  return `${mins}:${secs}`
+}

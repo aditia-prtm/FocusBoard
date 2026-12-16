@@ -5,6 +5,7 @@ import { BrowserRouter } from 'react-router-dom'
 import { Toaster } from 'react-hot-toast'
 import { queryClient } from './lib/queryClient.js'
 import { AuthProvider } from './contexts/AuthContext.jsx'
+import { FocusTimerProvider } from './contexts/FocusTimerContext.jsx'
 import './index.css'
 import App from './App.jsx'
 
@@ -12,10 +13,12 @@ createRoot(document.getElementById('root')).render(
   <StrictMode>
     <QueryClientProvider client={queryClient}>
       <AuthProvider>
-        <BrowserRouter>
-          <App />
-          <Toaster position="top-right" toastOptions={{ duration: 3000 }} />
-        </BrowserRouter>
+        <FocusTimerProvider>
+          <BrowserRouter>
+            <App />
+            <Toaster position="top-right" toastOptions={{ duration: 3000 }} />
+          </BrowserRouter>
+        </FocusTimerProvider>
       </AuthProvider>
     </QueryClientProvider>
   </StrictMode>

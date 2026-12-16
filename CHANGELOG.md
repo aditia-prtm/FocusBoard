@@ -66,3 +66,14 @@ Semua perubahan penting pada proyek FocusBoard dicatat di file ini.
 - `TaskModal.jsx` dilengkapi pilihan prioritas, input tanggal deadline, dan `SubtaskList`.
 - `TaskCard.jsx` menampilkan badge prioritas, badge deadline/terlambat, dan progres subtugas (`selesai/total`).
 - `ProjectBoardPage.jsx` dilengkapi bar filter sisi klien (pencarian judul dan filter prioritas).
+
+## [Phase 6] - 2026-12-16
+### Added
+- `src/api/focusSessions.js`, `src/hooks/useFocusSessions.js`, `src/api/settings.js`, dan `src/hooks/useSettings.js`.
+- `src/contexts/FocusTimerContext.jsx` berbasis timestamp + sinkronisasi `localStorage` (`focusboard.timer`), satu timer aktif, notifikasi toast, perubahan `document.title`, dan bunyi beep opsional.
+- `src/components/focus/FocusButton.jsx` dan `src/components/focus/FocusBar.jsx`.
+- `src/pages/SettingsPage.jsx` untuk mengatur durasi fokus (1–180 menit) dan istirahat (1–60 menit).
+
+### Changed
+- Membungkus aplikasi dengan `FocusTimerProvider` di `src/main.jsx`.
+- Memasang `FocusBar` di `AppLayout.jsx`, `FocusButton` di `TaskModal.jsx`, dan menghubungkan `/settings` ke `SettingsPage.jsx` di `src/App.jsx`.

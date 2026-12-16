@@ -153,14 +153,14 @@
 **Tujuan**: sesi fokus yang tercatat. (PRD F-08)
 
 **Tugas**
-- [ ] `api/focusSessions.js`: `createFocusSession({ task_id, duration_minutes, started_at })`.
-- [ ] `api/settings.js` + hook: baca/ubah `user_settings` (durasi fokus dan istirahat); buat baris default saat pertama kali bila belum ada (upsert).
-- [ ] `FocusTimerContext.jsx` sesuai `ARCHITECTURE.md` bagian 8: berbasis timestamp, tersimpan di `localStorage`, satu timer aktif.
-- [ ] `FocusButton.jsx` di `TaskModal` (Mulai / Berhenti).
-- [ ] `FocusBar.jsx` di `AppLayout`: nama tugas, sisa waktu, tombol berhenti.
-- [ ] Logika selesai (simpan sesi, pindah ke istirahat) dan stop manual (simpan jika ≥ 1 menit).
-- [ ] Notifikasi selesai: toast dan perubahan `document.title`; bunyi opsional.
-- [ ] Halaman `SettingsPage.jsx` bagian durasi fokus dan istirahat.
+- [x] `api/focusSessions.js`: `createFocusSession({ task_id, duration_minutes, started_at })`.
+- [x] `api/settings.js` + hook: baca/ubah `user_settings` (durasi fokus dan istirahat); buat baris default saat pertama kali bila belum ada (upsert).
+- [x] `FocusTimerContext.jsx` sesuai `ARCHITECTURE.md` bagian 8: berbasis timestamp, tersimpan di `localStorage`, satu timer aktif.
+- [x] `FocusButton.jsx` di `TaskModal` (Mulai / Berhenti).
+- [x] `FocusBar.jsx` di `AppLayout`: nama tugas, sisa waktu, tombol berhenti.
+- [x] Logika selesai (simpan sesi, pindah ke istirahat) dan stop manual (simpan jika ≥ 1 menit).
+- [x] Notifikasi selesai: toast dan perubahan `document.title`; bunyi opsional.
+- [x] Halaman `SettingsPage.jsx` bagian durasi fokus dan istirahat.
 
 **Definition of Done**
 - Timer berjalan akurat walau tab dipindah selama beberapa menit.

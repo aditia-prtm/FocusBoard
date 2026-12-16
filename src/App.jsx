@@ -9,6 +9,7 @@ import RegisterPage from './pages/RegisterPage.jsx'
 import DashboardPage from './pages/DashboardPage.jsx'
 import ProjectsPage from './pages/ProjectsPage.jsx'
 import ProjectBoardPage from './pages/ProjectBoardPage.jsx'
+import SettingsPage from './pages/SettingsPage.jsx'
 import NotFoundPage from './pages/NotFoundPage.jsx'
 
 function RootRoute() {
@@ -65,12 +66,7 @@ export default function App() {
               <PhasePlaceholderPage title="Statistik" phase="Phase 7" />
             }
           />
-          <Route
-            path="/settings"
-            element={
-              <PhasePlaceholderPage title="Pengaturan" phase="Phase 6 & 8" />
-            }
-          />
+          <Route path="/settings" element={<SettingsPage />} />
         </Route>
       </Route>
 

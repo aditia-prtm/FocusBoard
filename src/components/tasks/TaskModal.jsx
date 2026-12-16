@@ -5,6 +5,7 @@ import Button from '../ui/Button.jsx'
 import ConfirmDialog from '../ui/ConfirmDialog.jsx'
 import Input from '../ui/Input.jsx'
 import Modal from '../ui/Modal.jsx'
+import FocusButton from '../focus/FocusButton.jsx'
 import SubtaskList from './SubtaskList.jsx'
 
 function TaskForm({ task, onClose, onSave, onRequestDelete, saving }) {
@@ -39,6 +40,13 @@ function TaskForm({ task, onClose, onSave, onRequestDelete, saving }) {
 
   return (
     <div className="space-y-4">
+      <div className="flex items-center justify-between gap-2 rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/50 px-3 py-2.5">
+        <span className="text-xs font-medium text-slate-600 dark:text-slate-300">
+          Timer Fokus
+        </span>
+        <FocusButton task={task} />
+      </div>
+
       <form onSubmit={handleSubmit} noValidate className="space-y-4">
         <Input
           label="Judul Tugas"
