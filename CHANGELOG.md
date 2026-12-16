@@ -90,3 +90,12 @@ Semua perubahan penting pada proyek FocusBoard dicatat di file ini.
 - Melengkapi `src/pages/DashboardPage.jsx` dengan sapaan, 4 `StatCard`, dan daftar 5 tugas berstatus `Doing`.
 - Memperbarui mutasi tugas di `src/hooks/useTasks.js` untuk ikut me-invalidate `['tasks', 'dashboard']` dan `['stats']`.
 - Menghubungkan `/stats` di `src/App.jsx` ke `StatsPage.jsx` dan menghapus `PhasePlaceholderPage`.
+
+## [Phase 8] - 2026-12-16
+### Added
+- `src/contexts/ThemeContext.jsx` untuk manajemen mode terang/gelap (mengikuti preferensi sistem dan tersimpan di `localStorage`).
+- `vercel.json` dengan rewrite SPA ke `/index.html` untuk deployment Vercel.
+
+### Changed
+- Menambahkan tombol ganti tema di `Sidebar.jsx`, `SettingsPage.jsx`, dan `LandingPage.jsx`, serta membungkus aplikasi dengan `ThemeProvider` di `src/main.jsx`.
+- Memperbarui `README.md` dengan dokumentasi lengkap fitur, tech stack, cara menjalankan lokal, dan panduan deploy ke Vercel.

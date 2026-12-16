@@ -6,11 +6,14 @@ import {
   FolderKanban,
   LayoutDashboard,
   LogOut,
+  Moon,
   Settings,
+  Sun,
   X,
 } from 'lucide-react'
 import toast from 'react-hot-toast'
 import { useAuth } from '../../contexts/AuthContext.jsx'
+import { useTheme } from '../../contexts/ThemeContext.jsx'
 import Button from '../ui/Button.jsx'
 
 const NAV_ITEMS = [
@@ -22,6 +25,7 @@ const NAV_ITEMS = [
 
 export default function Sidebar({ isOpen, onClose }) {
   const { user, signOut } = useAuth()
+  const { theme, toggleTheme } = useTheme()
   const [loggingOut, setLoggingOut] = useState(false)
 
   async function handleSignOut() {
@@ -85,6 +89,26 @@ export default function Sidebar({ isOpen, onClose }) {
       </nav>
 
       <div className="border-t border-slate-200 dark:border-slate-800 p-3 space-y-2">
+        <Button
+          variant="ghost"
+          size="sm"
+          onClick={toggleTheme}
+          aria-label={theme === 'dark' ? 'Aktifkan mode terang' : 'Aktifkan mode gelap'}
+          className="w-full justify-start text-slate-600 dark:text-slate-300"
+        >
+          {theme === 'dark' ? (
+            <>
+              <Sun className="h-4 w-4" aria-hidden="true" />
+              <span>Mode Terang</span>
+            </>
+          ) : (
+            <>
+              <Moon className="h-4 w-4" aria-hidden="true" />
+              <span>Mode Gelap</span>
+            </>
+          )}
+        </Button>
+
         <p
           className="px-2 text-xs text-slate-500 dark:text-slate-400 truncate"
           title={user?.email}

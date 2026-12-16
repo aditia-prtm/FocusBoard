@@ -1,5 +1,14 @@
 import { Link } from 'react-router-dom'
-import { BarChart3, CheckSquare, Kanban, Timer, ArrowRight } from 'lucide-react'
+import {
+  ArrowRight,
+  BarChart3,
+  CheckSquare,
+  Kanban,
+  Moon,
+  Sun,
+  Timer,
+} from 'lucide-react'
+import { useTheme } from '../contexts/ThemeContext.jsx'
 import Button from '../components/ui/Button.jsx'
 
 const FEATURES = [
@@ -24,6 +33,8 @@ const FEATURES = [
 ]
 
 export default function LandingPage() {
+  const { theme, toggleTheme } = useTheme()
+
   return (
     <div className="min-h-screen flex flex-col bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100">
       <header className="border-b border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-slate-900/80 backdrop-blur sticky top-0 z-10">
@@ -36,6 +47,18 @@ export default function LandingPage() {
           </Link>
 
           <nav className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={toggleTheme}
+              aria-label={theme === 'dark' ? 'Aktifkan mode terang' : 'Aktifkan mode gelap'}
+              className="rounded-lg p-2 text-slate-500 hover:bg-slate-100 dark:text-slate-400 dark:hover:bg-slate-800 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
+            >
+              {theme === 'dark' ? (
+                <Sun className="h-4 w-4" aria-hidden="true" />
+              ) : (
+                <Moon className="h-4 w-4" aria-hidden="true" />
+              )}
+            </button>
             <Link to="/login">
               <Button variant="ghost" size="sm">
                 Masuk

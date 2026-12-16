@@ -1,57 +1,53 @@
 # FocusBoard
 
-Aplikasi web produktivitas: **to-do list berbasis proyek (Kanban)** + **timer fokus (Pomodoro)** + **dashboard statistik**.
-Dibuat dengan React (Vite, JavaScript) dan Supabase.
+Aplikasi web produktivitas yang menggabungkan **papan Kanban per proyek**, **timer fokus (Pomodoro)** per tugas, dan **dashboard statistik & streak harian**. Dibangun dengan React (Vite, JavaScript), Tailwind CSS v4, dan Supabase.
 
-> Status: dalam pengembangan. Lihat `docs/ROADMAP.md` untuk progres.
+## Fitur Utama
 
-## Fitur
+- **Landing Page & Autentikasi**: halaman sambutan publik, register, login, dan proteksi rute via Supabase Auth.
+- **Manajemen Proyek**: buat, ubah, arsipkan, dan hapus proyek lengkap dengan pilihan warna preset.
+- **Papan Kanban & Drag-and-Drop**: 3 kolom (`To Do`, `Doing`, `Done`) dengan *optimistic update* dan *fractional indexing*.
+- **Detail Tugas**: prioritas (`Rendah`, `Sedang`, `Tinggi`), deadline + penanda **Terlambat**, checklist subtugas dengan progres kartu, serta filter & pencarian sisi klien.
+- **Timer Fokus (Pomodoro)**: timer berbasis timestamp yang tersimpan di `localStorage` (tetap akurat saat pindah tab atau refresh), otomatis mencatat sesi ke database, dan durasi dapat diatur di halaman Pengaturan.
+- **Dashboard & Statistik**: ringkasan tugas hari ini/terlambat, daftar 5 tugas `Doing`, grafik batang waktu fokus 7 hari, grafik fokus per proyek, dan *streak* harian.
+- **Dark Mode**: tema terang/gelap yang mengikuti preferensi sistem dan dapat diubah kapan saja dari Sidebar, Pengaturan, atau Landing Page.
 
-- Login dan register (Supabase Auth)
-- Proyek dan tugas dengan papan Kanban (drag and drop)
-- Prioritas, deadline, dan subtugas
-- Timer fokus per tugas, waktunya tercatat otomatis
-- Dashboard dan grafik statistik, streak harian
-- Dark mode
+## Tech Stack
 
-## Tech stack
+- **Frontend**: React 19, Vite, JavaScript, Tailwind CSS v4
+- **Routing & State**: React Router DOM, TanStack Query
+- **UI & Visualisasi**: `@dnd-kit` (core, sortable, utilities), Recharts, Lucide React, `date-fns`, `react-hot-toast`
+- **Backend (BaaS)**: Supabase (Auth, PostgreSQL, Row Level Security, RPC)
 
-React, Vite, Tailwind CSS v4, React Router, TanStack Query, dnd-kit, Recharts, Supabase (Auth, Postgres, RLS).
+## Menjalankan Secara Lokal
 
-## Menjalankan secara lokal
-
-1. Clone repo dan pasang dependency:
+1. Clone repositori dan pasang dependency:
    ```bash
    npm install
    ```
-2. Buat project di [supabase.com](https://supabase.com), lalu buka **SQL Editor** dan jalankan isi `supabase/schema.sql`.
-3. Salin `.env.example` menjadi `.env`, isi:
+2. Buat project baru di [supabase.com](https://supabase.com), buka **SQL Editor**, lalu jalankan seluruh isi `supabase/schema.sql` dan file migrasi di `supabase/migrations/`.
+3. Salin `.env.example` menjadi `.env`, lalu isi kredensial project Supabase Anda:
+   ```env
+   VITE_SUPABASE_URL=https://xxxxxxxxx.supabase.co
+   VITE_SUPABASE_PUBLISHABLE_KEY=sb_publishable_xxxxx
    ```
-   VITE_SUPABASE_URL=...
-   VITE_SUPABASE_ANON_KEY=...
-   ```
-   Nilainya ada di Supabase → Project Settings → API.
-4. Jalankan:
+4. Jalankan server development:
    ```bash
    npm run dev
    ```
+5. Untuk build produksi:
+   ```bash
+   npm run build
+   ```
 
-## Dokumentasi
+## Deploy ke Vercel
 
-| File | Isi |
-|------|-----|
-| `AGENTS.md` | Aturan untuk AI Agent (termasuk protokol perubahan database) |
-| `docs/PRD.md` | Kebutuhan produk dan acceptance criteria |
-| `docs/ARCHITECTURE.md` | Arsitektur dan konvensi kode |
-| `docs/ROADMAP.md` | Phase pengerjaan |
-| `docs/DATABASE.md` | Skema, RLS, riwayat migrasi |
-| `docs/UI_GUIDELINES.md` | Panduan tampilan |
-| `CHANGELOG.md` | Catatan perubahan |
+1. Push kode ke GitHub, lalu import repository di Vercel dengan framework preset **Vite**.
+2. Tambahkan environment variable `VITE_SUPABASE_URL` dan `VITE_SUPABASE_PUBLISHABLE_KEY` di pengaturan Vercel.
+3. Di **Supabase → Authentication → URL Configuration**, tambahkan URL Vercel Anda ke **Site URL** dan **Redirect URLs**.
+4. File `vercel.json` sudah tersedia untuk menangani *routing* SPA agar refresh halaman tidak menghasilkan 404.
 
-## Perubahan database
+## Screenshot & Demo
 
-Skema dasar di `supabase/schema.sql`. Setiap perubahan berikutnya berupa file baru di `supabase/migrations/` (pakai `_TEMPLATE.sql`) dan dijalankan manual di SQL Editor.
-
-## Screenshot dan demo
-
-(Tambahkan setelah Phase 8.)
+- **Live Demo**: *(tambahkan tautan Vercel Anda setelah deploy)*
+- **Screenshot**: *(tambahkan screenshot aplikasi Anda di sini)*

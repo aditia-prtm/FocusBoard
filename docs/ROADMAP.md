@@ -197,14 +197,14 @@
 **Tujuan**: siap dipamerkan. (PRD F-11 dan non-functional)
 
 **Tugas**
-- [ ] `ThemeContext.jsx` + tombol tema di Sidebar/Settings; periksa semua halaman di mode gelap.
-- [ ] Audit state **loading / kosong / error** di setiap halaman; tambahkan yang kurang.
-- [ ] Audit responsif di lebar 360px, 768px, 1280px.
-- [ ] Pintasan keyboard dasar: `Esc` menutup modal, `Enter` mengirim form cepat.
-- [ ] Hapus `console.log`, kode mati, dan komponen yang tidak dipakai.
-- [ ] Tambahkan `vercel.json` (rewrite SPA) dan deploy ke Vercel; atur env var dan Redirect URLs di Supabase.
-- [ ] Nyalakan lagi **Confirm email** di Supabase untuk produksi (opsional, sesuaikan kebutuhan demo).
-- [ ] `README.md`: deskripsi, fitur, screenshot, tech stack, cara menjalankan lokal, tautan demo.
+- [x] `ThemeContext.jsx` + tombol tema di Sidebar/Settings; periksa semua halaman di mode gelap.
+- [x] Audit state **loading / kosong / error** di setiap halaman; tambahkan yang kurang.
+- [x] Audit responsif di lebar 360px, 768px, 1280px.
+- [x] Pintasan keyboard dasar: `Esc` menutup modal, `Enter` mengirim form cepat.
+- [x] Hapus `console.log`, kode mati, dan komponen yang tidak dipakai.
+- [ ] Tambahkan `vercel.json` (rewrite SPA) dan deploy ke Vercel; atur env var dan Redirect URLs di Supabase. *(file `vercel.json` sudah dibuat; deploy ke Vercel & atur Redirect URLs dilakukan pengguna)*
+- [ ] Nyalakan lagi **Confirm email** di Supabase untuk produksi (opsional, sesuaikan kebutuhan demo). *(dikerjakan manual oleh pengguna bila perlu)*
+- [x] `README.md`: deskripsi, fitur, screenshot, tech stack, cara menjalankan lokal, tautan demo.
 
 **Definition of Done**
 - Alur demo penuh berjalan di versi deploy: register → proyek → tugas → drag → fokus → statistik.

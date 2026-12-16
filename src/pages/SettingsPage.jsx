@@ -1,4 +1,6 @@
 import { useState } from 'react'
+import { Moon, Sun } from 'lucide-react'
+import { useTheme } from '../contexts/ThemeContext.jsx'
 import { useSettings, useUpdateSettings } from '../hooks/useSettings.js'
 import { DEFAULT_BREAK_MIN, DEFAULT_FOCUS_MIN } from '../utils/constants.js'
 import Button from '../components/ui/Button.jsx'
@@ -70,6 +72,7 @@ function SettingsForm({ settings, onSave, saving }) {
 }
 
 export default function SettingsPage() {
+  const { theme, setTheme } = useTheme()
   const { data: settings, isLoading, isError, error, refetch } = useSettings()
   const updateMutation = useUpdateSettings()
 
@@ -107,6 +110,36 @@ export default function SettingsPage() {
             saving={updateMutation.isPending}
           />
         )}
+      </section>
+
+      <section className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 shadow-sm space-y-4">
+        <div>
+          <h2 className="text-lg font-medium">Tampilan (Tema)</h2>
+          <p className="text-xs text-slate-500 dark:text-slate-400">
+            Pilih tema terang atau gelap sesuai kenyamanan matamu.
+          </p>
+        </div>
+
+        <div className="flex flex-wrap gap-2">
+          <Button
+            type="button"
+            variant={theme === 'light' ? 'primary' : 'secondary'}
+            size="sm"
+            onClick={() => setTheme('light')}
+          >
+            <Sun className="h-4 w-4" aria-hidden="true" />
+            Terang
+          </Button>
+          <Button
+            type="button"
+            variant={theme === 'dark' ? 'primary' : 'secondary'}
+            size="sm"
+            onClick={() => setTheme('dark')}
+          >
+            <Moon className="h-4 w-4" aria-hidden="true" />
+            Gelap
+          </Button>
+        </div>
       </section>
     </div>
   )
