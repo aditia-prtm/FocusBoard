@@ -35,3 +35,22 @@ Semua perubahan penting pada proyek FocusBoard dicatat di file ini.
 
 ### Changed
 - Memperbarui `src/App.jsx` dan `src/pages/DashboardPage.jsx` agar halaman terautentikasi memakai `AppLayout`.
+
+## [Phase 3] - 2026-12-16
+### Added
+- `src/utils/position.js` (`calcPosition`) untuk *fractional indexing* urutan tugas.
+- `src/api/tasks.js` (`listTasks`, `createTask`, `updateTask`, `deleteTask`) dan `src/hooks/useTasks.js` (`useTasks`, `useCreateTask`, `useUpdateTask`, `useDeleteTask`) dengan query key `['tasks', projectId]`.
+- `getProject` di `src/api/projects.js` dan `useProject` di `src/hooks/useProjects.js`.
+- `src/components/tasks/TaskModal.jsx` untuk edit judul/deskripsi dan hapus tugas dengan `ConfirmDialog`.
+- `src/pages/ProjectBoardPage.jsx` dengan form tambah tugas cepat, daftar tugas vertikal, serta state loading, kosong, dan error.
+
+### Changed
+- Menghubungkan `/projects/:projectId` di `src/App.jsx` ke `ProjectBoardPage`.
+
+## [Phase 4] - 2026-12-16
+### Added
+- Komponen Kanban di `src/components/kanban/`: `TaskCard.jsx`, `KanbanColumn.jsx`, dan `KanbanBoard.jsx` dengan `@dnd-kit` (`DndContext`, `SortableContext`, `DragOverlay`, `PointerSensor` dengan `distance: 5`, dan `TouchSensor`).
+- `useMoveTask` di `src/hooks/useTasks.js` dengan **optimistic update** dan rollback otomatis jika mutasi gagal.
+
+### Changed
+- Memperbarui `src/pages/ProjectBoardPage.jsx` dari tampilan daftar vertikal menjadi papan Kanban 3 kolom (`To Do`, `Doing`, `Done`) dengan scroll horizontal di layar kecil.

@@ -8,6 +8,7 @@ import LoginPage from './pages/LoginPage.jsx'
 import RegisterPage from './pages/RegisterPage.jsx'
 import DashboardPage from './pages/DashboardPage.jsx'
 import ProjectsPage from './pages/ProjectsPage.jsx'
+import ProjectBoardPage from './pages/ProjectBoardPage.jsx'
 import NotFoundPage from './pages/NotFoundPage.jsx'
 
 function RootRoute() {
@@ -57,12 +58,7 @@ export default function App() {
         <Route element={<AppLayout />}>
           <Route path="/dashboard" element={<DashboardPage />} />
           <Route path="/projects" element={<ProjectsPage />} />
-          <Route
-            path="/projects/:projectId"
-            element={
-              <PhasePlaceholderPage title="Papan Proyek" phase="Phase 3 & 4" />
-            }
-          />
+          <Route path="/projects/:projectId" element={<ProjectBoardPage />} />
           <Route
             path="/stats"
             element={

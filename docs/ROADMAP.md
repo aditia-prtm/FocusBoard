@@ -95,12 +95,12 @@
 **Tujuan**: CRUD tugas lengkap sebelum menambah kompleksitas Kanban. (PRD F-03)
 
 **Tugas**
-- [ ] `api/tasks.js`: `listTasks(projectId)`, `createTask`, `updateTask`, `deleteTask`.
-- [ ] `hooks/useTasks.js` dengan key `['tasks', projectId]`.
-- [ ] `ProjectBoardPage.jsx` (sementara menampilkan tugas sebagai daftar vertikal) dengan judul proyek dan tombol kembali.
-- [ ] Form tambah tugas cepat (input judul + Enter). Tugas baru: `status = 'todo'`, `position` = posisi terakhir + 1000 (pakai `calcPosition`).
-- [ ] `TaskModal.jsx`: edit judul dan deskripsi, hapus tugas dengan konfirmasi.
-- [ ] `utils/position.js` sesuai `ARCHITECTURE.md` bagian 7.
+- [x] `api/tasks.js`: `listTasks(projectId)`, `createTask`, `updateTask`, `deleteTask`.
+- [x] `hooks/useTasks.js` dengan key `['tasks', projectId]`.
+- [x] `ProjectBoardPage.jsx` (sementara menampilkan tugas sebagai daftar vertikal) dengan judul proyek dan tombol kembali.
+- [x] Form tambah tugas cepat (input judul + Enter). Tugas baru: `status = 'todo'`, `position` = posisi terakhir + 1000 (pakai `calcPosition`).
+- [x] `TaskModal.jsx`: edit judul dan deskripsi, hapus tugas dengan konfirmasi.
+- [x] `utils/position.js` sesuai `ARCHITECTURE.md` bagian 7.
 
 **Definition of Done**
 - Bisa tambah, ubah, hapus tugas di sebuah proyek; tersimpan setelah refresh.
@@ -113,13 +113,13 @@
 **Tujuan**: papan 3 kolom dengan pemindahan kartu. (PRD F-04)
 
 **Tugas**
-- [ ] `KanbanBoard.jsx`, `KanbanColumn.jsx`, `TaskCard.jsx` (kolom: To Do, Doing, Done).
-- [ ] Pasang `DndContext` + `SortableContext` per kolom dari `@dnd-kit`; gunakan `DragOverlay` agar kartu yang diseret terlihat mulus.
-- [ ] Gunakan sensor `PointerSensor` dengan `activationConstraint: { distance: 5 }` supaya klik biasa tetap membuka modal.
-- [ ] Mutasi `moveTask({ id, status, position })` dengan **optimistic update** dan rollback (lihat `ARCHITECTURE.md` bagian 7).
-- [ ] Trigger database mengisi `completed_at` otomatis; pastikan UI tidak mengirim `completed_at` sendiri.
-- [ ] Kolom kosong tetap bisa menerima kartu (area drop).
-- [ ] Mobile: kolom bisa di-scroll horizontal; dukung sentuhan.
+- [x] `KanbanBoard.jsx`, `KanbanColumn.jsx`, `TaskCard.jsx` (kolom: To Do, Doing, Done).
+- [x] Pasang `DndContext` + `SortableContext` per kolom dari `@dnd-kit`; gunakan `DragOverlay` agar kartu yang diseret terlihat mulus.
+- [x] Gunakan sensor `PointerSensor` dengan `activationConstraint: { distance: 5 }` supaya klik biasa tetap membuka modal.
+- [x] Mutasi `moveTask({ id, status, position })` dengan **optimistic update** dan rollback (lihat `ARCHITECTURE.md` bagian 7).
+- [x] Trigger database mengisi `completed_at` otomatis; pastikan UI tidak mengirim `completed_at` sendiri.
+- [x] Kolom kosong tetap bisa menerima kartu (area drop).
+- [x] Mobile: kolom bisa di-scroll horizontal; dukung sentuhan.
 
 **Definition of Done**
 - Kartu bisa dipindah antar kolom dan diurutkan ulang; urutan sama setelah refresh.

@@ -3,9 +3,18 @@ import toast from 'react-hot-toast'
 import {
   createProject,
   deleteProject,
+  getProject,
   listProjects,
   updateProject,
 } from '../api/projects.js'
+
+export function useProject(id) {
+  return useQuery({
+    queryKey: ['projects', id],
+    queryFn: () => getProject(id),
+    enabled: Boolean(id),
+  })
+}
 
 export function useProjects(includeArchived = false) {
   return useQuery({

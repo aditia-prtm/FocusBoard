@@ -132,8 +132,8 @@ Karena hanya menambah kolom pada tabel yang sudah punya RLS, tidak perlu policy 
 
 | Tanggal | File | Ringkasan | Sudah dijalankan? |
 |---------|------|-----------|-------------------|
-| (Phase 0) | `schema.sql` | Skema dasar: 5 tabel, trigger, RLS, 4 fungsi statistik | [ ] |
-| | | | |
+| (Phase 0) | `schema.sql` | Skema dasar: 5 tabel, trigger, RLS, 4 fungsi statistik | [x] |
+| 2026-12-16 | `20261216155200_grant_authenticated_tables.sql` | Memberikan GRANT akses tabel & fungsi RPC ke role `authenticated` | [x] |
 
 > Agent: tambahkan baris baru di sini setiap membuat migrasi. Pengguna: centang kolom terakhir setelah menjalankan SQL-nya.
 
