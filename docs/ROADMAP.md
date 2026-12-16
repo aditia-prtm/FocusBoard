@@ -133,12 +133,12 @@
 **Tujuan**: melengkapi data tugas. (PRD F-05, F-06, F-07, F-12)
 
 **Tugas**
-- [ ] Tambahkan pilihan prioritas dan input tanggal deadline di `TaskModal`.
-- [ ] `PriorityBadge.jsx` (warna: low abu/hijau, medium kuning, high merah) dan `DueBadge.jsx` (normal, hari ini, **Terlambat** merah).
-- [ ] `utils/dates.js`: `isOverdue(task)`, `formatDue(date)`, `todayInTimezone()`.
-- [ ] `api/subtasks.js` + `hooks/useSubtasks.js`: list, tambah, centang, hapus.
-- [ ] `SubtaskList.jsx` di dalam modal; kartu menampilkan progres `selesai/total` (ambil dari `select('*, subtasks(id,is_done)')` pada `listTasks`).
-- [ ] Bar filter di papan: pencarian teks (judul) dan filter prioritas, dilakukan di sisi klien.
+- [x] Tambahkan pilihan prioritas dan input tanggal deadline di `TaskModal`.
+- [x] `PriorityBadge.jsx` (warna: low abu/hijau, medium kuning, high merah) dan `DueBadge.jsx` (normal, hari ini, **Terlambat** merah).
+- [x] `utils/dates.js`: `isOverdue(task)`, `formatDue(date)`, `todayInTimezone()`.
+- [x] `api/subtasks.js` + `hooks/useSubtasks.js`: list, tambah, centang, hapus.
+- [x] `SubtaskList.jsx` di dalam modal; kartu menampilkan progres `selesai/total` (ambil dari `select('*, subtasks(id,is_done)')` pada `listTasks`).
+- [x] Bar filter di papan: pencarian teks (judul) dan filter prioritas, dilakukan di sisi klien.
 
 **Definition of Done**
 - Prioritas dan deadline tersimpan dan tampil di kartu.

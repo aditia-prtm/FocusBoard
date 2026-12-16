@@ -1,6 +1,9 @@
 import { useSortable } from '@dnd-kit/sortable'
 import { CSS } from '@dnd-kit/utilities'
+import { CheckSquare } from 'lucide-react'
 import { STATUS } from '../../utils/constants.js'
+import DueBadge from '../tasks/DueBadge.jsx'
+import PriorityBadge from '../tasks/PriorityBadge.jsx'
 
 export default function TaskCard({ task, onClick, isOverlay = false }) {
   const {
@@ -24,6 +27,9 @@ export default function TaskCard({ task, onClick, isOverlay = false }) {
       }
 
   const isDone = task.status === STATUS.DONE
+  const subtasks = task.subtasks || []
+  const totalSubtasks = subtasks.length
+  const doneSubtasks = subtasks.filter((s) => s.is_done).length
 
   return (
     <div
@@ -57,11 +63,26 @@ export default function TaskCard({ task, onClick, isOverlay = false }) {
       >
         {task.title}
       </p>
+
       {task.description && (
         <p className="mt-1 text-xs text-slate-500 dark:text-slate-400 line-clamp-1">
           {task.description}
         </p>
       )}
+
+      <div className="mt-2.5 flex flex-wrap items-center gap-1.5">
+        <PriorityBadge priority={task.priority} />
+        <DueBadge task={task} />
+
+        {totalSubtasks > 0 && (
+          <span className="inline-flex items-center gap-1 rounded-full bg-slate-100 dark:bg-slate-800 px-2 py-0.5 text-xs font-medium text-slate-600 dark:text-slate-300">
+            <CheckSquare className="h-3 w-3 shrink-0" aria-hidden="true" />
+            <span>
+              {doneSubtasks}/{totalSubtasks}
+            </span>
+          </span>
+        )}
+      </div>
     </div>
   )
 }

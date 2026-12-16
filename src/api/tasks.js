@@ -3,7 +3,7 @@ import { supabase } from '../lib/supabaseClient.js'
 export async function listTasks(projectId) {
   const { data, error } = await supabase
     .from('tasks')
-    .select('*')
+    .select('*, subtasks(id, is_done)')
     .eq('project_id', projectId)
     .order('position', { ascending: true })
 
@@ -45,6 +45,9 @@ export async function updateTask(id, updates) {
   }
   if ('description' in payload) {
     payload.description = payload.description?.trim() || null
+  }
+  if ('due_date' in payload) {
+    payload.due_date = payload.due_date || null
   }
 
   const { data, error } = await supabase

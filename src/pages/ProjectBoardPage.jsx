@@ -1,6 +1,6 @@
-import { useState } from 'react'
+import { useMemo, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
-import { ArrowLeft, Plus } from 'lucide-react'
+import { ArrowLeft, Plus, Search, X } from 'lucide-react'
 import { useProject } from '../hooks/useProjects.js'
 import {
   useCreateTask,
@@ -9,7 +9,7 @@ import {
   useTasks,
   useUpdateTask,
 } from '../hooks/useTasks.js'
-import { STATUS } from '../utils/constants.js'
+import { PRIORITY, STATUS } from '../utils/constants.js'
 import { calcPosition } from '../utils/position.js'
 import Button from '../components/ui/Button.jsx'
 import Spinner from '../components/ui/Spinner.jsx'
@@ -19,6 +19,8 @@ import TaskModal from '../components/tasks/TaskModal.jsx'
 export default function ProjectBoardPage() {
   const { projectId } = useParams()
   const [quickTitle, setQuickTitle] = useState('')
+  const [searchQuery, setSearchQuery] = useState('')
+  const [priorityFilter, setPriorityFilter] = useState('all')
   const [selectedTask, setSelectedTask] = useState(null)
 
   const {
@@ -40,6 +42,16 @@ export default function ProjectBoardPage() {
   const updateMutation = useUpdateTask(projectId)
   const deleteMutation = useDeleteTask(projectId)
   const moveMutation = useMoveTask(projectId)
+
+  const filteredTasks = useMemo(() => {
+    const query = searchQuery.trim().toLowerCase()
+    return tasks.filter((task) => {
+      const matchesQuery = !query || task.title.toLowerCase().includes(query)
+      const matchesPriority =
+        priorityFilter === 'all' || task.priority === priorityFilter
+      return matchesQuery && matchesPriority
+    })
+  }, [tasks, searchQuery, priorityFilter])
 
   async function handleQuickAdd(e) {
     e.preventDefault()
@@ -98,7 +110,7 @@ export default function ProjectBoardPage() {
   }
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-5">
       <div className="space-y-2">
         <Link
           to="/projects"
@@ -123,26 +135,67 @@ export default function ProjectBoardPage() {
         )}
       </div>
 
-      <form onSubmit={handleQuickAdd} className="flex gap-2">
-        <input
-          type="text"
-          maxLength={200}
-          placeholder="Tambah tugas baru lalu tekan Enter..."
-          aria-label="Judul tugas baru"
-          value={quickTitle}
-          onChange={(e) => setQuickTitle(e.target.value)}
-          className="flex-1 rounded-lg border border-slate-200 dark:border-slate-700 px-3 py-2 text-sm bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
-        />
-        <Button
-          type="submit"
-          size="md"
-          loading={createMutation.isPending}
-          disabled={!quickTitle.trim()}
-        >
-          <Plus className="h-4 w-4" aria-hidden="true" />
-          Tambah
-        </Button>
-      </form>
+      <div className="flex flex-col md:flex-row gap-3">
+        <form onSubmit={handleQuickAdd} className="flex flex-1 gap-2">
+          <input
+            type="text"
+            maxLength={200}
+            placeholder="Tambah tugas baru lalu tekan Enter..."
+            aria-label="Judul tugas baru"
+            value={quickTitle}
+            onChange={(e) => setQuickTitle(e.target.value)}
+            className="flex-1 rounded-lg border border-slate-200 dark:border-slate-700 px-3 py-2 text-sm bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
+          />
+          <Button
+            type="submit"
+            size="md"
+            loading={createMutation.isPending}
+            disabled={!quickTitle.trim()}
+          >
+            <Plus className="h-4 w-4" aria-hidden="true" />
+            Tambah
+          </Button>
+        </form>
+
+        <div className="flex gap-2">
+          <div className="relative flex-1 sm:w-52">
+            <Search
+              className="h-4 w-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"
+              aria-hidden="true"
+            />
+            <input
+              type="text"
+              placeholder="Cari tugas..."
+              aria-label="Cari tugas"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              className="w-full rounded-lg border border-slate-200 dark:border-slate-700 pl-9 pr-8 py-2 text-sm bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
+            />
+            {searchQuery && (
+              <button
+                type="button"
+                onClick={() => setSearchQuery('')}
+                aria-label="Hapus pencarian"
+                className="absolute right-2 top-1/2 -translate-y-1/2 rounded p-0.5 text-slate-400 hover:text-slate-600 cursor-pointer"
+              >
+                <X className="h-3.5 w-3.5" aria-hidden="true" />
+              </button>
+            )}
+          </div>
+
+          <select
+            aria-label="Filter prioritas"
+            value={priorityFilter}
+            onChange={(e) => setPriorityFilter(e.target.value)}
+            className="rounded-lg border border-slate-200 dark:border-slate-700 px-3 py-2 text-sm bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
+          >
+            <option value="all">Semua prioritas</option>
+            <option value={PRIORITY.HIGH}>Tinggi</option>
+            <option value={PRIORITY.MEDIUM}>Sedang</option>
+            <option value={PRIORITY.LOW}>Rendah</option>
+          </select>
+        </div>
+      </div>
 
       {tasksLoading ? (
         <div className="flex gap-4 overflow-x-auto pb-4">
@@ -168,7 +221,7 @@ export default function ProjectBoardPage() {
         </div>
       ) : (
         <KanbanBoard
-          tasks={tasks}
+          tasks={filteredTasks}
           onMoveTask={(payload) => moveMutation.mutate(payload)}
           onTaskClick={setSelectedTask}
         />

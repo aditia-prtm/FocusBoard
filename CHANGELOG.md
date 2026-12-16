@@ -54,3 +54,15 @@ Semua perubahan penting pada proyek FocusBoard dicatat di file ini.
 
 ### Changed
 - Memperbarui `src/pages/ProjectBoardPage.jsx` dari tampilan daftar vertikal menjadi papan Kanban 3 kolom (`To Do`, `Doing`, `Done`) dengan scroll horizontal di layar kecil.
+
+## [Phase 5] - 2026-12-16
+### Added
+- `src/utils/dates.js` (`todayInTimezone`, `isOverdue`, `isDueToday`, `formatDue`) dengan zona waktu acuan `Asia/Jakarta`.
+- `src/api/subtasks.js` dan `src/hooks/useSubtasks.js` (list, tambah, centang, hapus subtugas).
+- `PriorityBadge.jsx`, `DueBadge.jsx`, dan `SubtaskList.jsx` di `src/components/tasks/`.
+
+### Changed
+- `src/api/tasks.js` (`listTasks`) mengambil `*, subtasks(id, is_done)` untuk progres kartu.
+- `TaskModal.jsx` dilengkapi pilihan prioritas, input tanggal deadline, dan `SubtaskList`.
+- `TaskCard.jsx` menampilkan badge prioritas, badge deadline/terlambat, dan progres subtugas (`selesai/total`).
+- `ProjectBoardPage.jsx` dilengkapi bar filter sisi klien (pencarian judul dan filter prioritas).
