@@ -74,14 +74,14 @@
 **Tujuan**: kerangka aplikasi dan manajemen proyek. (PRD F-02)
 
 **Tugas**
-- [ ] `AppLayout.jsx` dengan `Sidebar` (Dashboard, Proyek, Statistik, Pengaturan) dan area konten (`<Outlet />`). Di mobile, sidebar menjadi menu yang bisa dibuka-tutup.
-- [ ] Komponen UI: `Modal`, `ConfirmDialog`, `EmptyState`.
-- [ ] `api/projects.js`: `listProjects`, `createProject`, `updateProject`, `deleteProject`.
-- [ ] `hooks/useProjects.js`: query + mutasi (invalidate `['projects']`).
-- [ ] `ProjectsPage.jsx`: grid `ProjectCard`, tombol "Proyek Baru", toggle tampilkan arsip.
-- [ ] `ProjectFormModal.jsx`: nama, deskripsi, pilihan warna preset; dipakai untuk buat dan edit.
-- [ ] Aksi arsipkan dan hapus (dengan `ConfirmDialog`).
-- [ ] Toast sukses/gagal untuk semua mutasi.
+- [x] `AppLayout.jsx` dengan `Sidebar` (Dashboard, Proyek, Statistik, Pengaturan) dan area konten (`<Outlet />`). Di mobile, sidebar menjadi menu yang bisa dibuka-tutup.
+- [x] Komponen UI: `Modal`, `ConfirmDialog`, `EmptyState`.
+- [x] `api/projects.js`: `listProjects`, `createProject`, `updateProject`, `deleteProject`.
+- [x] `hooks/useProjects.js`: query + mutasi (invalidate `['projects']`).
+- [x] `ProjectsPage.jsx`: grid `ProjectCard`, tombol "Proyek Baru", toggle tampilkan arsip.
+- [x] `ProjectFormModal.jsx`: nama, deskripsi, pilihan warna preset; dipakai untuk buat dan edit.
+- [x] Aksi arsipkan dan hapus (dengan `ConfirmDialog`).
+- [x] Toast sukses/gagal untuk semua mutasi.
 
 **Definition of Done**
 - Bisa buat, ubah, arsipkan, hapus proyek; data bertahan setelah refresh.

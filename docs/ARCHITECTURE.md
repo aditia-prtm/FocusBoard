@@ -292,3 +292,4 @@ Di `src/index.css`:
 | Tanggal | Keputusan | Alasan |
 |---------|-----------|--------|
 | 2026-12-16 | `/` menampilkan `LandingPage` saat belum login, dan `DashboardPage` saat sudah login | Sesuai permintaan pengguna agar aplikasi punya landing page tanpa mengubah rute aplikasi setelah login |
+| 2026-12-16 | Menggunakan `VITE_SUPABASE_PUBLISHABLE_KEY` di `.env` dan `.env.example` (dengan fallback `VITE_SUPABASE_ANON_KEY` di `supabaseClient.js`) | Proyek Supabase pengguna memakai format Publishable Key (`sb_publishable_...`) |

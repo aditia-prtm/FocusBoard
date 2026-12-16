@@ -25,3 +25,13 @@ Semua perubahan penting pada proyek FocusBoard dicatat di file ini.
 ### Changed
 - Memperbarui `src/main.jsx` (membungkus dengan `AuthProvider`) dan `src/App.jsx` (routing `/`, `/login`, `/register`, `/dashboard`, `*`).
 - Menyesuaikan `docs/PRD.md` dan `docs/ARCHITECTURE.md` untuk rute `LandingPage` di `/`.
+
+## [Phase 2] - 2026-12-16
+### Added
+- Komponen UI: `Modal.jsx` (tutup dengan Esc/backdrop/X), `ConfirmDialog.jsx`, dan `EmptyState.jsx`.
+- Layout utama: `Sidebar.jsx` (navigasi Dashboard, Proyek, Statistik, Pengaturan + tombol Keluar) dan `AppLayout.jsx` (sidebar tetap di desktop, drawer buka-tutup di mobile).
+- Lapisan data proyek: `src/api/projects.js` (`listProjects`, `createProject`, `updateProject`, `deleteProject`) dan `src/hooks/useProjects.js` (TanStack Query + toast feedback).
+- Fitur manajemen proyek: `ProjectCard.jsx`, `ProjectFormModal.jsx` (buat & edit dengan pilihan warna preset), dan `ProjectsPage.jsx` (grid proyek, toggle arsip, state loading/kosong/error, konfirmasi hapus).
+
+### Changed
+- Memperbarui `src/App.jsx` dan `src/pages/DashboardPage.jsx` agar halaman terautentikasi memakai `AppLayout`.
