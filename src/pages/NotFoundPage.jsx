@@ -3,15 +3,13 @@ import Button from '../components/ui/Button.jsx'
 
 export default function NotFoundPage() {
   return (
-    <main className="min-h-screen flex items-center justify-center bg-slate-50 dark:bg-slate-950 p-6">
-      <div className="max-w-md w-full rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-8 shadow-sm text-center space-y-4">
-        <p className="text-4xl font-semibold text-indigo-600 dark:text-indigo-400">
-          404
-        </p>
-        <h1 className="text-xl font-semibold text-slate-900 dark:text-slate-100">
+    <main className="min-h-screen flex items-center justify-center bg-[#0f072e] text-white p-6">
+      <div className="max-w-md w-full rounded-2xl border border-indigo-400/20 bg-[#1b0e52] p-8 shadow-xl text-center space-y-4">
+        <p className="text-4xl font-bold text-[#f5c542]">404</p>
+        <h1 className="text-xl font-semibold text-white">
           Halaman tidak ditemukan
         </h1>
-        <p className="text-sm text-slate-500 dark:text-slate-400">
+        <p className="text-sm text-indigo-200/80">
           Maaf, alamat yang kamu tuju tidak tersedia.
         </p>
         <Link to="/" className="inline-block">

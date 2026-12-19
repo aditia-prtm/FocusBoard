@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { motion } from 'framer-motion'
 import { FolderKanban, Plus } from 'lucide-react'
 import {
   useCreateProject,
@@ -64,22 +65,27 @@ export default function ProjectsPage() {
   }
 
   return (
-    <div className="space-y-6">
+    <motion.div
+      initial={{ opacity: 0, y: 12 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+      className="space-y-6"
+    >
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-semibold">Proyek</h1>
-          <p className="text-sm text-slate-500 dark:text-slate-400">
+          <h1 className="text-2xl font-bold text-white">Proyek</h1>
+          <p className="text-sm text-indigo-200/80">
             Kelola proyek aktif dan arsip tugasmu.
           </p>
         </div>
 
         <div className="flex items-center gap-3">
-          <label className="inline-flex items-center gap-2 text-sm text-slate-600 dark:text-slate-300 cursor-pointer select-none">
+          <label className="inline-flex items-center gap-2 text-sm text-indigo-100 cursor-pointer select-none">
             <input
               type="checkbox"
               checked={showArchived}
               onChange={(e) => setShowArchived(e.target.checked)}
-              className="h-4 w-4 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500"
+              className="h-4 w-4 rounded border-indigo-400/40 bg-[#14093d] text-[#f5c542] focus:ring-amber-300"
             />
             <span>Tampilkan arsip</span>
           </label>
@@ -96,17 +102,17 @@ export default function ProjectsPage() {
           {[1, 2, 3].map((item) => (
             <div
               key={item}
-              className="h-36 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 animate-pulse space-y-3"
+              className="h-36 rounded-2xl border border-indigo-400/20 bg-[#1b0e52] p-5 animate-pulse space-y-3"
             >
-              <div className="h-4 w-1/2 rounded bg-slate-200 dark:bg-slate-800" />
-              <div className="h-3 w-full rounded bg-slate-100 dark:bg-slate-800/60" />
-              <div className="h-3 w-2/3 rounded bg-slate-100 dark:bg-slate-800/60" />
+              <div className="h-4 w-1/2 rounded bg-[#241468]" />
+              <div className="h-3 w-full rounded bg-[#241468]" />
+              <div className="h-3 w-2/3 rounded bg-[#241468]" />
             </div>
           ))}
         </div>
       ) : isError ? (
-        <div className="rounded-xl border border-red-200 dark:border-red-900 bg-red-50 dark:bg-red-950/40 p-6 text-center space-y-3">
-          <p className="text-sm text-red-700 dark:text-red-300">
+        <div className="rounded-2xl border border-red-400/30 bg-red-950/50 p-6 text-center space-y-3">
+          <p className="text-sm text-red-200">
             Gagal memuat proyek: {error?.message || 'Terjadi kesalahan.'}
           </p>
           <Button variant="secondary" size="sm" onClick={() => refetch()}>
@@ -160,6 +166,6 @@ export default function ProjectsPage() {
         confirmLabel="Hapus Proyek"
         loading={deleteMutation.isPending}
       />
-    </div>
+    </motion.div>
   )
 }

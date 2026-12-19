@@ -40,8 +40,8 @@ function TaskForm({ task, onClose, onSave, onRequestDelete, saving }) {
 
   return (
     <div className="space-y-4">
-      <div className="flex items-center justify-between gap-2 rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/50 px-3 py-2.5">
-        <span className="text-xs font-medium text-slate-600 dark:text-slate-300">
+      <div className="flex items-center justify-between gap-2 rounded-xl border border-indigo-400/20 bg-[#14093d] px-3 py-2.5">
+        <span className="text-xs font-medium text-indigo-100">
           Timer Fokus
         </span>
         <FocusButton task={task} />
@@ -62,7 +62,7 @@ function TaskForm({ task, onClose, onSave, onRequestDelete, saving }) {
           <div className="space-y-1.5">
             <label
               htmlFor="task-priority"
-              className="block text-sm font-medium text-slate-700 dark:text-slate-200"
+              className="block text-sm font-medium text-indigo-100"
             >
               Prioritas
             </label>
@@ -70,7 +70,7 @@ function TaskForm({ task, onClose, onSave, onRequestDelete, saving }) {
               id="task-priority"
               value={priority}
               onChange={(e) => setPriority(e.target.value)}
-              className="w-full rounded-lg border border-slate-200 dark:border-slate-700 px-3 py-2 text-sm bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
+              className="w-full rounded-xl border border-indigo-400/25 px-3 py-2 text-sm bg-[#14093d] text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300"
             >
               <option value={PRIORITY.LOW}>Rendah</option>
               <option value={PRIORITY.MEDIUM}>Sedang</option>
@@ -81,7 +81,7 @@ function TaskForm({ task, onClose, onSave, onRequestDelete, saving }) {
           <div className="space-y-1.5">
             <label
               htmlFor="task-due-date"
-              className="block text-sm font-medium text-slate-700 dark:text-slate-200"
+              className="block text-sm font-medium text-indigo-100"
             >
               Deadline (opsional)
             </label>
@@ -90,7 +90,7 @@ function TaskForm({ task, onClose, onSave, onRequestDelete, saving }) {
               type="date"
               value={dueDate}
               onChange={(e) => setDueDate(e.target.value)}
-              className="w-full rounded-lg border border-slate-200 dark:border-slate-700 px-3 py-2 text-sm bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
+              className="w-full rounded-xl border border-indigo-400/25 px-3 py-2 text-sm bg-[#14093d] text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300"
             />
           </div>
         </div>
@@ -98,7 +98,7 @@ function TaskForm({ task, onClose, onSave, onRequestDelete, saving }) {
         <div className="space-y-1.5">
           <label
             htmlFor="task-description"
-            className="block text-sm font-medium text-slate-700 dark:text-slate-200"
+            className="block text-sm font-medium text-indigo-100"
           >
             Deskripsi (opsional)
           </label>
@@ -108,7 +108,7 @@ function TaskForm({ task, onClose, onSave, onRequestDelete, saving }) {
             placeholder="Tambahkan detail atau catatan tugas..."
             value={description}
             onChange={(e) => setDescription(e.target.value)}
-            className="w-full rounded-lg border border-slate-200 dark:border-slate-700 px-3 py-2 text-sm bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
+            className="w-full rounded-xl border border-indigo-400/25 px-3 py-2 text-sm bg-[#14093d] text-white placeholder:text-indigo-300/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300"
           />
         </div>
 
@@ -119,7 +119,7 @@ function TaskForm({ task, onClose, onSave, onRequestDelete, saving }) {
             size="sm"
             onClick={onRequestDelete}
             disabled={saving}
-            className="text-red-600 hover:bg-red-50 dark:text-red-400 dark:hover:bg-red-950/50"
+            className="text-red-300 hover:bg-red-500/20 hover:text-red-200"
           >
             <Trash2 className="h-4 w-4" aria-hidden="true" />
             Hapus

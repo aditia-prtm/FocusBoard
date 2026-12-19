@@ -1,4 +1,5 @@
 import { useNavigate } from 'react-router-dom'
+import { motion } from 'framer-motion'
 import { BarChart3, CheckCircle2, Flame, Timer } from 'lucide-react'
 import {
   useCompletedCount,
@@ -63,10 +64,15 @@ export default function StatsPage() {
   }
 
   return (
-    <div className="space-y-6">
+    <motion.div
+      initial={{ opacity: 0, y: 12 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+      className="space-y-6"
+    >
       <div>
-        <h1 className="text-2xl font-semibold">Statistik</h1>
-        <p className="text-sm text-slate-500 dark:text-slate-400">
+        <h1 className="text-2xl font-bold text-white">Statistik</h1>
+        <p className="text-sm text-indigo-200/80">
           Pantau waktu fokus dan penyelesaian tugas dalam 7 hari terakhir.
         </p>
       </div>
@@ -77,18 +83,18 @@ export default function StatsPage() {
             {[1, 2, 3].map((item) => (
               <div
                 key={item}
-                className="h-24 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 animate-pulse"
+                className="h-24 rounded-2xl border border-indigo-400/20 bg-[#1b0e52] animate-pulse"
               />
             ))}
           </div>
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-            <div className="h-80 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 animate-pulse" />
-            <div className="h-80 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 animate-pulse" />
+            <div className="h-80 rounded-2xl border border-indigo-400/20 bg-[#1b0e52] animate-pulse" />
+            <div className="h-80 rounded-2xl border border-indigo-400/20 bg-[#1b0e52] animate-pulse" />
           </div>
         </div>
       ) : isError ? (
-        <div className="rounded-xl border border-red-200 dark:border-red-900 bg-red-50 dark:bg-red-950/40 p-6 text-center space-y-3">
-          <p className="text-sm text-red-700 dark:text-red-300">
+        <div className="rounded-2xl border border-red-400/30 bg-red-950/50 p-6 text-center space-y-3">
+          <p className="text-sm text-red-200">
             Gagal memuat data statistik.
           </p>
           <Button variant="secondary" size="sm" onClick={handleRetry}>
@@ -132,6 +138,6 @@ export default function StatsPage() {
           </div>
         </>
       )}
-    </div>
+    </motion.div>
   )
 }

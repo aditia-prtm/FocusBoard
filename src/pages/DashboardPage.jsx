@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import { motion } from 'framer-motion'
 import {
   AlertCircle,
   ArrowRight,
@@ -47,11 +48,16 @@ export default function DashboardPage() {
   const isLoading = tasksLoading || focusLoading || streakLoading
 
   return (
-    <div className="space-y-6">
-      <div className="flex flex-wrap items-center justify-between gap-4">
+    <motion.div
+      initial={{ opacity: 0, y: 12 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+      className="space-y-6"
+    >
+      <div className="rounded-2xl border border-indigo-400/20 bg-gradient-to-r from-[#1b0e52] via-[#23126b] to-[#2c1782] p-5 sm:p-6 flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-semibold">Halo, {displayName}!</h1>
-          <p className="text-sm text-slate-500 dark:text-slate-400">
+          <h1 className="text-2xl font-bold text-white">Halo, {displayName}!</h1>
+          <p className="text-sm text-indigo-200/85 mt-0.5">
             Ringkasan tugas dan fokusmu hari ini.
           </p>
         </div>
@@ -69,7 +75,7 @@ export default function DashboardPage() {
           {[1, 2, 3, 4].map((item) => (
             <div
               key={item}
-              className="h-24 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 animate-pulse"
+              className="h-24 rounded-2xl border border-indigo-400/20 bg-[#1b0e52] animate-pulse"
             />
           ))}
         </div>
@@ -102,17 +108,17 @@ export default function DashboardPage() {
         </div>
       )}
 
-      <section className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 shadow-sm space-y-4">
+      <section className="rounded-2xl border border-indigo-400/20 bg-[#1b0e52] p-5 shadow-md space-y-4">
         <div className="flex items-center justify-between gap-2">
           <div>
-            <h2 className="text-lg font-medium">Sedang Dikerjakan (Doing)</h2>
-            <p className="text-xs text-slate-500 dark:text-slate-400">
+            <h2 className="text-lg font-semibold text-white">Sedang Dikerjakan (Doing)</h2>
+            <p className="text-xs text-indigo-200/75">
               Maksimal 5 tugas aktif yang perlu perhatianmu.
             </p>
           </div>
           <Link
             to="/projects"
-            className="inline-flex items-center gap-1 text-xs font-medium text-indigo-600 hover:text-indigo-700 dark:text-indigo-400"
+            className="inline-flex items-center gap-1 text-xs font-semibold text-[#f5c542] hover:text-[#f7cf5e]"
           >
             <span>Semua proyek</span>
             <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -124,13 +130,13 @@ export default function DashboardPage() {
             {[1, 2, 3].map((item) => (
               <div
                 key={item}
-                className="h-14 rounded-lg bg-slate-100 dark:bg-slate-800/60 animate-pulse"
+                className="h-14 rounded-xl bg-[#241468] animate-pulse"
               />
             ))}
           </div>
         ) : tasksError ? (
           <div className="py-4 text-center space-y-2">
-            <p className="text-sm text-red-600 dark:text-red-400">
+            <p className="text-sm text-red-300">
               Gagal memuat daftar tugas.
             </p>
             <Button variant="secondary" size="sm" onClick={() => refetchTasks()}>
@@ -144,19 +150,19 @@ export default function DashboardPage() {
             description="Pindahkan tugas ke kolom Doing di papan Kanban proyekmu untuk menampilkannya di sini."
           />
         ) : (
-          <ul className="divide-y divide-slate-100 dark:divide-slate-800">
+          <ul className="divide-y divide-indigo-400/15">
             {doingTasks.map((task) => (
               <li key={task.id}>
                 <Link
                   to={`/projects/${task.project_id}`}
-                  className="py-3 flex flex-wrap items-center justify-between gap-3 hover:bg-slate-50 dark:hover:bg-slate-800/40 -mx-2 px-2 rounded-lg transition-colors"
+                  className="py-3 flex flex-wrap items-center justify-between gap-3 hover:bg-[#241468]/70 -mx-2 px-2 rounded-xl transition-colors"
                 >
                   <div className="min-w-0 space-y-1">
-                    <p className="text-sm font-medium text-slate-900 dark:text-slate-100 truncate">
+                    <p className="text-sm font-medium text-white truncate">
                       {task.title}
                     </p>
                     {task.projects && (
-                      <div className="flex items-center gap-1.5 text-xs text-slate-500 dark:text-slate-400">
+                      <div className="flex items-center gap-1.5 text-xs text-indigo-200/75">
                         <span
                           className="h-2 w-2 rounded-full shrink-0"
                           style={{
@@ -179,6 +185,6 @@ export default function DashboardPage() {
           </ul>
         )}
       </section>
-    </div>
+    </motion.div>
   )
 }

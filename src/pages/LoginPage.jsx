@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { CheckSquare } from 'lucide-react'
+import { MotionConfig, motion } from 'framer-motion'
 import toast from 'react-hot-toast'
 import { useAuth } from '../contexts/AuthContext.jsx'
 import { formatAuthError, validateAuthFields } from '../utils/auth.js'
@@ -39,75 +40,80 @@ export default function LoginPage() {
   }
 
   return (
-    <div className="min-h-screen flex flex-col items-center justify-center bg-slate-50 dark:bg-slate-950 p-4">
-      <div className="w-full max-w-sm space-y-6">
-        <div className="text-center space-y-2">
-          <Link
-            to="/"
-            className="inline-flex items-center gap-2 font-semibold text-xl text-slate-900 dark:text-slate-100"
-          >
-            <span className="h-8 w-8 rounded-lg bg-indigo-600 text-white flex items-center justify-center">
-              <CheckSquare className="h-5 w-5" aria-hidden="true" />
-            </span>
-            <span>FocusBoard</span>
-          </Link>
-          <h1 className="text-2xl font-semibold text-slate-900 dark:text-slate-100">
-            Masuk ke akunmu
-          </h1>
-          <p className="text-sm text-slate-500 dark:text-slate-400">
-            Lanjutkan mengelola proyek dan sesi fokusmu.
-          </p>
-        </div>
-
-        <form
-          onSubmit={handleSubmit}
-          noValidate
-          className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 shadow-sm space-y-4"
+    <MotionConfig reducedMotion="user">
+      <div className="min-h-screen flex flex-col items-center justify-center bg-gradient-to-b from-[#110738] via-[#190d4a] to-[#0f072e] text-white p-4">
+        <motion.div
+          initial={{ opacity: 0, y: 18 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+          className="w-full max-w-sm space-y-6"
         >
-          {formError && (
-            <div
-              role="alert"
-              className="rounded-lg border border-red-200 dark:border-red-900 bg-red-50 dark:bg-red-950/50 px-3 py-2 text-xs text-red-700 dark:text-red-300"
+          <div className="text-center space-y-2">
+            <Link
+              to="/"
+              className="inline-flex items-center gap-2.5 font-bold text-xl text-white"
             >
-              {formError}
-            </div>
-          )}
+              <span className="h-9 w-9 rounded-xl bg-[#f5c542] text-[#140a42] flex items-center justify-center">
+                <CheckSquare className="h-5 w-5" aria-hidden="true" />
+              </span>
+              <span>FocusBoard</span>
+            </Link>
+            <h1 className="text-2xl font-bold text-white">Masuk ke akunmu</h1>
+            <p className="text-sm text-indigo-200/80">
+              Lanjutkan mengelola proyek dan sesi fokusmu.
+            </p>
+          </div>
 
-          <Input
-            label="Email"
-            type="email"
-            autoComplete="email"
-            placeholder="nama@email.com"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            error={errors.email}
-          />
-
-          <Input
-            label="Kata Sandi"
-            type="password"
-            autoComplete="current-password"
-            placeholder="Minimal 6 karakter"
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            error={errors.password}
-          />
-
-          <Button type="submit" loading={submitting} className="w-full">
-            Masuk
-          </Button>
-        </form>
-
-        <p className="text-center text-sm text-slate-500 dark:text-slate-400">
-          Belum punya akun?{' '}
-          <Link
-            to="/register"
-            className="font-medium text-indigo-600 hover:text-indigo-700 dark:text-indigo-400"
+          <form
+            onSubmit={handleSubmit}
+            noValidate
+            className="rounded-2xl border border-indigo-400/20 bg-[#1b0e52] p-6 shadow-xl space-y-4"
           >
-            Daftar sekarang
-          </Link>
-        </p>
+            {formError && (
+              <div
+                role="alert"
+                className="rounded-xl border border-red-400/40 bg-red-950/60 px-3 py-2 text-xs text-red-200"
+              >
+                {formError}
+              </div>
+            )}
+
+            <Input
+              label="Email"
+              type="email"
+              autoComplete="email"
+              placeholder="nama@email.com"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              error={errors.email}
+            />
+
+            <Input
+              label="Kata Sandi"
+              type="password"
+              autoComplete="current-password"
+              placeholder="Minimal 6 karakter"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              error={errors.password}
+            />
+
+            <Button type="submit" loading={submitting} className="w-full">
+              Masuk
+            </Button>
+          </form>
+
+          <p className="text-center text-sm text-indigo-200/80">
+            Belum punya akun?{' '}
+            <Link
+              to="/register"
+              className="font-semibold text-[#f5c542] hover:text-[#f7cf5e]"
+            >
+              Daftar sekarang
+            </Link>
+          </p>
+        </motion.div>
       </div>
-    </div>
+    </MotionConfig>
   )
 }

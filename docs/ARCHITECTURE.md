@@ -293,3 +293,5 @@ Di `src/index.css`:
 |---------|-----------|--------|
 | 2026-12-16 | `/` menampilkan `LandingPage` saat belum login, dan `DashboardPage` saat sudah login | Sesuai permintaan pengguna agar aplikasi punya landing page tanpa mengubah rute aplikasi setelah login |
 | 2026-12-16 | Menggunakan `VITE_SUPABASE_PUBLISHABLE_KEY` di `.env` dan `.env.example` (dengan fallback `VITE_SUPABASE_ANON_KEY` di `supabaseClient.js`) | Proyek Supabase pengguna memakai format Publishable Key (`sb_publishable_...`) |
+| 2026-12-19 | Menambahkan `framer-motion` di `package.json` | Permintaan pengguna untuk animasi interaktif, transisi halaman, dan efek parallax di Landing Page |
+| 2026-12-19 | Menghapus toggle light/dark mode (`ThemeContext.jsx`) dan menyatukan seluruh aplikasi ke palet Deep Indigo Twilight | Permintaan pengguna agar seluruh aplikasi menggunakan satu tema default selaras dengan hero landing page |

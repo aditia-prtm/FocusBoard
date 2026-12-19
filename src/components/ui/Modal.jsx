@@ -35,7 +35,7 @@ export default function Modal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/50 backdrop-blur-xs"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#08041c]/75 backdrop-blur-xs"
       onClick={onClose}
     >
       <div
@@ -45,13 +45,13 @@ export default function Modal({
         aria-modal="true"
         aria-labelledby={title ? titleId : undefined}
         onClick={(e) => e.stopPropagation()}
-        className={`w-full ${maxWidth} rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-lg focus:outline-none`}
+        className={`w-full ${maxWidth} rounded-2xl border border-indigo-400/25 bg-[#1b0e52] text-white shadow-2xl focus:outline-none`}
       >
-        <div className="flex items-center justify-between gap-4 border-b border-slate-200 dark:border-slate-800 px-5 py-4">
+        <div className="flex items-center justify-between gap-4 border-b border-indigo-400/20 px-5 py-4">
           {title ? (
             <h2
               id={titleId}
-              className="text-lg font-medium text-slate-900 dark:text-slate-100"
+              className="text-lg font-semibold text-white"
             >
               {title}
             </h2>
@@ -62,7 +62,7 @@ export default function Modal({
             type="button"
             onClick={onClose}
             aria-label="Tutup modal"
-            className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-600 dark:hover:bg-slate-800 dark:hover:text-slate-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
+            className="rounded-lg p-1.5 text-indigo-200 hover:bg-white/10 hover:text-white cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300"
           >
             <X className="h-4 w-4" aria-hidden="true" />
           </button>

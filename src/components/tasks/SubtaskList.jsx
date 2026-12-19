@@ -42,27 +42,23 @@ export default function SubtaskList({ taskId }) {
   }
 
   return (
-    <div className="space-y-3 pt-4 border-t border-slate-100 dark:border-slate-800">
+    <div className="space-y-3 pt-4 border-t border-indigo-400/20">
       <div className="flex items-center justify-between">
-        <h3 className="text-sm font-medium text-slate-700 dark:text-slate-200">
-          Subtugas
-        </h3>
+        <h3 className="text-sm font-medium text-indigo-100">Subtugas</h3>
         {subtasks.length > 0 && (
-          <span className="text-xs text-slate-500 dark:text-slate-400">
+          <span className="text-xs text-indigo-200/80">
             {doneCount}/{subtasks.length} selesai
           </span>
         )}
       </div>
 
       {isLoading ? (
-        <div className="py-2 flex items-center gap-2 text-xs text-slate-500">
+        <div className="py-2 flex items-center gap-2 text-xs text-indigo-200/80">
           <Spinner size="sm" />
           <span>Memuat subtugas...</span>
         </div>
       ) : isError ? (
-        <p className="text-xs text-red-600 dark:text-red-400">
-          Gagal memuat subtugas.
-        </p>
+        <p className="text-xs text-red-300">Gagal memuat subtugas.</p>
       ) : (
         <>
           {subtasks.length > 0 && (
@@ -70,7 +66,7 @@ export default function SubtaskList({ taskId }) {
               {subtasks.map((sub) => (
                 <li
                   key={sub.id}
-                  className="flex items-center justify-between gap-2 rounded-lg px-2 py-1.5 hover:bg-slate-50 dark:hover:bg-slate-800/60 group"
+                  className="flex items-center justify-between gap-2 rounded-xl px-2 py-1.5 hover:bg-white/5 group"
                 >
                   <label className="flex items-center gap-2.5 min-w-0 flex-1 cursor-pointer">
                     <input
@@ -82,13 +78,13 @@ export default function SubtaskList({ taskId }) {
                           is_done: e.target.checked,
                         })
                       }
-                      className="h-4 w-4 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500 shrink-0"
+                      className="h-4 w-4 rounded border-indigo-400/40 bg-[#14093d] text-[#f5c542] focus:ring-amber-300 shrink-0"
                     />
                     <span
                       className={`text-sm truncate ${
                         sub.is_done
-                          ? 'line-through text-slate-400 dark:text-slate-500'
-                          : 'text-slate-700 dark:text-slate-200'
+                          ? 'line-through text-indigo-200/50'
+                          : 'text-indigo-50'
                       }`}
                     >
                       {sub.title}
@@ -99,7 +95,7 @@ export default function SubtaskList({ taskId }) {
                     type="button"
                     onClick={() => deleteMutation.mutate(sub.id)}
                     aria-label={`Hapus subtugas ${sub.title}`}
-                    className="rounded p-1 text-slate-400 hover:text-red-600 hover:bg-red-50 dark:hover:bg-red-950/50 dark:hover:text-red-400 opacity-70 group-hover:opacity-100 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500"
+                    className="rounded p-1 text-indigo-200/70 hover:text-red-300 hover:bg-red-500/20 opacity-70 group-hover:opacity-100 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-400"
                   >
                     <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
                   </button>
@@ -117,7 +113,7 @@ export default function SubtaskList({ taskId }) {
               value={newTitle}
               onChange={(e) => setNewTitle(e.target.value)}
               onKeyDown={handleKeyDown}
-              className="flex-1 rounded-lg border border-slate-200 dark:border-slate-700 px-3 py-1.5 text-sm bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
+              className="flex-1 rounded-xl border border-indigo-400/25 px-3 py-1.5 text-sm bg-[#14093d] text-white placeholder:text-indigo-300/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300"
             />
             <Button
               type="button"

@@ -4,11 +4,9 @@ function CustomTooltip({ active, payload }) {
   if (!active || !payload?.length) return null
   const item = payload[0].payload
   return (
-    <div className="rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-2 shadow-md text-xs">
-      <p className="font-medium text-slate-900 dark:text-slate-100">
-        {item.project_name}
-      </p>
-      <p className="text-slate-600 dark:text-slate-300 mt-0.5">
+    <div className="rounded-xl border border-indigo-400/30 bg-[#14093d] px-3 py-2 shadow-lg text-xs">
+      <p className="font-medium text-white">{item.project_name}</p>
+      <p className="text-[#f5c542] font-semibold mt-0.5">
         {item.total_minutes} menit
       </p>
     </div>
@@ -22,16 +20,16 @@ export default function ProjectFocusChart({ data = [] }) {
   }))
 
   return (
-    <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 shadow-sm space-y-4">
+    <div className="rounded-2xl border border-indigo-400/20 bg-[#1b0e52] p-5 shadow-md space-y-4">
       <div>
-        <h2 className="text-lg font-medium">Fokus per Proyek</h2>
-        <p className="text-xs text-slate-500 dark:text-slate-400">
+        <h2 className="text-lg font-semibold text-white">Fokus per Proyek</h2>
+        <p className="text-xs text-indigo-200/75">
           Distribusi waktu fokus 7 hari terakhir
         </p>
       </div>
 
       {chartData.length === 0 ? (
-        <div className="h-64 flex items-center justify-center text-sm text-slate-500 dark:text-slate-400">
+        <div className="h-64 flex items-center justify-center text-sm text-indigo-200/75">
           Belum ada sesi fokus dalam 7 hari terakhir.
         </div>
       ) : (
@@ -73,11 +71,11 @@ export default function ProjectFocusChart({ data = [] }) {
                     style={{ backgroundColor: entry.color || '#6366f1' }}
                     aria-hidden="true"
                   />
-                  <span className="truncate text-slate-700 dark:text-slate-200">
+                  <span className="truncate text-indigo-100">
                     {entry.project_name}
                   </span>
                 </div>
-                <span className="shrink-0 text-xs font-medium text-slate-500 dark:text-slate-400 tabular-nums">
+                <span className="shrink-0 text-xs font-medium text-indigo-200/80 tabular-nums">
                   {entry.total_minutes} mnt
                 </span>
               </li>

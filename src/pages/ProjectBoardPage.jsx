@@ -85,7 +85,7 @@ export default function ProjectBoardPage() {
 
   if (projectLoading) {
     return (
-      <div className="py-12 flex justify-center">
+      <div className="py-12 flex justify-center text-[#f5c542]">
         <Spinner size="lg" />
       </div>
     )
@@ -96,12 +96,12 @@ export default function ProjectBoardPage() {
       <div className="space-y-4">
         <Link
           to="/projects"
-          className="inline-flex items-center gap-1.5 text-sm text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-100"
+          className="inline-flex items-center gap-1.5 text-sm text-indigo-200 hover:text-white"
         >
           <ArrowLeft className="h-4 w-4" aria-hidden="true" />
           Kembali ke Proyek
         </Link>
-        <div className="rounded-xl border border-red-200 dark:border-red-900 bg-red-50 dark:bg-red-950/40 p-6 text-sm text-red-700 dark:text-red-300">
+        <div className="rounded-2xl border border-red-400/30 bg-red-950/50 p-6 text-sm text-red-200">
           Proyek tidak ditemukan atau gagal dimuat:{' '}
           {projectErrorObj?.message || 'Tidak tersedia.'}
         </div>
@@ -114,7 +114,7 @@ export default function ProjectBoardPage() {
       <div className="space-y-2">
         <Link
           to="/projects"
-          className="inline-flex items-center gap-1.5 text-sm text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-100"
+          className="inline-flex items-center gap-1.5 text-sm text-indigo-200/80 hover:text-[#f5c542]"
         >
           <ArrowLeft className="h-4 w-4" aria-hidden="true" />
           Kembali ke Proyek
@@ -126,12 +126,10 @@ export default function ProjectBoardPage() {
             style={{ backgroundColor: project.color || '#6366f1' }}
             aria-hidden="true"
           />
-          <h1 className="text-2xl font-semibold">{project.name}</h1>
+          <h1 className="text-2xl font-bold text-white">{project.name}</h1>
         </div>
         {project.description && (
-          <p className="text-sm text-slate-500 dark:text-slate-400">
-            {project.description}
-          </p>
+          <p className="text-sm text-indigo-200/80">{project.description}</p>
         )}
       </div>
 
@@ -144,7 +142,7 @@ export default function ProjectBoardPage() {
             aria-label="Judul tugas baru"
             value={quickTitle}
             onChange={(e) => setQuickTitle(e.target.value)}
-            className="flex-1 rounded-lg border border-slate-200 dark:border-slate-700 px-3 py-2 text-sm bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
+            className="flex-1 rounded-xl border border-indigo-400/25 px-3 py-2 text-sm bg-[#1b0e52] text-white placeholder:text-indigo-300/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300"
           />
           <Button
             type="submit"
@@ -160,7 +158,7 @@ export default function ProjectBoardPage() {
         <div className="flex gap-2">
           <div className="relative flex-1 sm:w-52">
             <Search
-              className="h-4 w-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"
+              className="h-4 w-4 text-indigo-300/60 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"
               aria-hidden="true"
             />
             <input
@@ -169,14 +167,14 @@ export default function ProjectBoardPage() {
               aria-label="Cari tugas"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full rounded-lg border border-slate-200 dark:border-slate-700 pl-9 pr-8 py-2 text-sm bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
+              className="w-full rounded-xl border border-indigo-400/25 pl-9 pr-8 py-2 text-sm bg-[#1b0e52] text-white placeholder:text-indigo-300/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300"
             />
             {searchQuery && (
               <button
                 type="button"
                 onClick={() => setSearchQuery('')}
                 aria-label="Hapus pencarian"
-                className="absolute right-2 top-1/2 -translate-y-1/2 rounded p-0.5 text-slate-400 hover:text-slate-600 cursor-pointer"
+                className="absolute right-2 top-1/2 -translate-y-1/2 rounded p-0.5 text-indigo-200 hover:text-white cursor-pointer"
               >
                 <X className="h-3.5 w-3.5" aria-hidden="true" />
               </button>
@@ -187,7 +185,7 @@ export default function ProjectBoardPage() {
             aria-label="Filter prioritas"
             value={priorityFilter}
             onChange={(e) => setPriorityFilter(e.target.value)}
-            className="rounded-lg border border-slate-200 dark:border-slate-700 px-3 py-2 text-sm bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
+            className="rounded-xl border border-indigo-400/25 px-3 py-2 text-sm bg-[#1b0e52] text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300"
           >
             <option value="all">Semua prioritas</option>
             <option value={PRIORITY.HIGH}>Tinggi</option>
@@ -202,17 +200,17 @@ export default function ProjectBoardPage() {
           {[1, 2, 3].map((col) => (
             <div
               key={col}
-              className="flex-1 min-w-72 h-64 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-100/70 dark:bg-slate-900/50 p-3 animate-pulse space-y-3"
+              className="flex-1 min-w-72 h-64 rounded-2xl border border-indigo-400/20 bg-[#1b0e52]/60 p-3 animate-pulse space-y-3"
             >
-              <div className="h-4 w-24 rounded bg-slate-200 dark:bg-slate-800" />
-              <div className="h-16 rounded-lg bg-white dark:bg-slate-900" />
-              <div className="h-16 rounded-lg bg-white dark:bg-slate-900" />
+              <div className="h-4 w-24 rounded bg-[#241468]" />
+              <div className="h-16 rounded-xl bg-[#241468]" />
+              <div className="h-16 rounded-xl bg-[#241468]" />
             </div>
           ))}
         </div>
       ) : tasksError ? (
-        <div className="rounded-xl border border-red-200 dark:border-red-900 bg-red-50 dark:bg-red-950/40 p-6 text-center space-y-3">
-          <p className="text-sm text-red-700 dark:text-red-300">
+        <div className="rounded-2xl border border-red-400/30 bg-red-950/50 p-6 text-center space-y-3">
+          <p className="text-sm text-red-200">
             Gagal memuat tugas: {tasksErrorObj?.message || 'Terjadi kesalahan.'}
           </p>
           <Button variant="secondary" size="sm" onClick={() => refetchTasks()}>
