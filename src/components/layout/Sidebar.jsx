@@ -6,14 +6,11 @@ import {
   FolderKanban,
   LayoutDashboard,
   LogOut,
-  Moon,
   Settings,
-  Sun,
   X,
 } from 'lucide-react'
 import toast from 'react-hot-toast'
 import { useAuth } from '../../contexts/AuthContext.jsx'
-import { useTheme } from '../../contexts/ThemeContext.jsx'
 import Button from '../ui/Button.jsx'
 
 const NAV_ITEMS = [
@@ -25,7 +22,6 @@ const NAV_ITEMS = [
 
 export default function Sidebar({ isOpen, onClose }) {
   const { user, signOut } = useAuth()
-  const { theme, toggleTheme } = useTheme()
   const [loggingOut, setLoggingOut] = useState(false)
 
   async function handleSignOut() {
@@ -41,14 +37,14 @@ export default function Sidebar({ isOpen, onClose }) {
   }
 
   const sidebarContent = (
-    <div className="flex h-full flex-col bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 w-60">
-      <div className="flex items-center justify-between h-16 px-4 border-b border-slate-200 dark:border-slate-800">
+    <div className="flex h-full flex-col bg-[#14093d] border-r border-indigo-400/15 w-60">
+      <div className="flex items-center justify-between h-16 px-4 border-b border-indigo-400/15">
         <NavLink
           to="/"
           onClick={onClose}
-          className="flex items-center gap-2 font-semibold text-base text-slate-900 dark:text-slate-100"
+          className="flex items-center gap-2.5 font-bold text-base text-white"
         >
-          <span className="h-8 w-8 rounded-lg bg-indigo-600 text-white flex items-center justify-center">
+          <span className="h-8 w-8 rounded-xl bg-[#f5c542] text-[#140a42] flex items-center justify-center">
             <CheckSquare className="h-5 w-5" aria-hidden="true" />
           </span>
           <span>FocusBoard</span>
@@ -58,7 +54,7 @@ export default function Sidebar({ isOpen, onClose }) {
           type="button"
           onClick={onClose}
           aria-label="Tutup menu"
-          className="lg:hidden rounded-lg p-1.5 text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
+          className="lg:hidden rounded-lg p-1.5 text-indigo-200 hover:bg-white/10 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300"
         >
           <X className="h-5 w-5" aria-hidden="true" />
         </button>
@@ -74,10 +70,10 @@ export default function Sidebar({ isOpen, onClose }) {
               end={item.end}
               onClick={onClose}
               className={({ isActive }) =>
-                `flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 ${
+                `flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300 ${
                   isActive
-                    ? 'bg-indigo-50 text-indigo-700 dark:bg-indigo-950/60 dark:text-indigo-300'
-                    : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-slate-100'
+                    ? 'bg-[#241468] text-[#f5c542] border border-indigo-300/20'
+                    : 'text-indigo-200/80 hover:bg-white/10 hover:text-white'
                 }`
               }
             >
@@ -88,29 +84,9 @@ export default function Sidebar({ isOpen, onClose }) {
         })}
       </nav>
 
-      <div className="border-t border-slate-200 dark:border-slate-800 p-3 space-y-2">
-        <Button
-          variant="ghost"
-          size="sm"
-          onClick={toggleTheme}
-          aria-label={theme === 'dark' ? 'Aktifkan mode terang' : 'Aktifkan mode gelap'}
-          className="w-full justify-start text-slate-600 dark:text-slate-300"
-        >
-          {theme === 'dark' ? (
-            <>
-              <Sun className="h-4 w-4" aria-hidden="true" />
-              <span>Mode Terang</span>
-            </>
-          ) : (
-            <>
-              <Moon className="h-4 w-4" aria-hidden="true" />
-              <span>Mode Gelap</span>
-            </>
-          )}
-        </Button>
-
+      <div className="border-t border-indigo-400/15 p-3 space-y-2">
         <p
-          className="px-2 text-xs text-slate-500 dark:text-slate-400 truncate"
+          className="px-2 text-xs text-indigo-200/75 truncate"
           title={user?.email}
         >
           {user?.email}
@@ -120,7 +96,7 @@ export default function Sidebar({ isOpen, onClose }) {
           size="sm"
           loading={loggingOut}
           onClick={handleSignOut}
-          className="w-full justify-start text-slate-600 dark:text-slate-300"
+          className="w-full justify-start"
         >
           <LogOut className="h-4 w-4" aria-hidden="true" />
           Keluar
@@ -136,7 +112,7 @@ export default function Sidebar({ isOpen, onClose }) {
       {isOpen && (
         <div className="fixed inset-0 z-40 lg:hidden flex">
           <div
-            className="fixed inset-0 bg-slate-950/50 backdrop-blur-xs"
+            className="fixed inset-0 bg-[#08041c]/70 backdrop-blur-xs"
             onClick={onClose}
           />
           <aside className="relative z-10 h-full">{sidebarContent}</aside>

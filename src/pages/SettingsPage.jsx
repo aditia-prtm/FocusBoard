@@ -1,6 +1,4 @@
 import { useState } from 'react'
-import { Moon, Sun } from 'lucide-react'
-import { useTheme } from '../contexts/ThemeContext.jsx'
 import { useSettings, useUpdateSettings } from '../hooks/useSettings.js'
 import { DEFAULT_BREAK_MIN, DEFAULT_FOCUS_MIN } from '../utils/constants.js'
 import Button from '../components/ui/Button.jsx'
@@ -72,30 +70,29 @@ function SettingsForm({ settings, onSave, saving }) {
 }
 
 export default function SettingsPage() {
-  const { theme, setTheme } = useTheme()
   const { data: settings, isLoading, isError, error, refetch } = useSettings()
   const updateMutation = useUpdateSettings()
 
   return (
     <div className="max-w-2xl space-y-6">
       <div>
-        <h1 className="text-2xl font-semibold">Pengaturan</h1>
-        <p className="text-sm text-slate-500 dark:text-slate-400">
+        <h1 className="text-2xl font-bold text-white">Pengaturan</h1>
+        <p className="text-sm text-indigo-200/80">
           Atur durasi sesi fokus dan istirahat sesuai ritme kerjamu.
         </p>
       </div>
 
-      <section className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 shadow-sm space-y-4">
-        <h2 className="text-lg font-medium">Timer Fokus (Pomodoro)</h2>
+      <section className="rounded-2xl border border-indigo-400/20 bg-[#1b0e52] p-6 shadow-md space-y-4">
+        <h2 className="text-lg font-semibold text-white">Timer Fokus (Pomodoro)</h2>
 
         {isLoading ? (
-          <div className="py-4 flex items-center gap-2 text-sm text-slate-500">
+          <div className="py-4 flex items-center gap-2 text-sm text-indigo-200/80">
             <Spinner size="sm" />
             <span>Memuat pengaturan...</span>
           </div>
         ) : isError ? (
           <div className="space-y-3">
-            <p className="text-sm text-red-600 dark:text-red-400">
+            <p className="text-sm text-red-300">
               Gagal memuat pengaturan: {error?.message || 'Terjadi kesalahan.'}
             </p>
             <Button variant="secondary" size="sm" onClick={() => refetch()}>
@@ -110,36 +107,6 @@ export default function SettingsPage() {
             saving={updateMutation.isPending}
           />
         )}
-      </section>
-
-      <section className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 shadow-sm space-y-4">
-        <div>
-          <h2 className="text-lg font-medium">Tampilan (Tema)</h2>
-          <p className="text-xs text-slate-500 dark:text-slate-400">
-            Pilih tema terang atau gelap sesuai kenyamanan matamu.
-          </p>
-        </div>
-
-        <div className="flex flex-wrap gap-2">
-          <Button
-            type="button"
-            variant={theme === 'light' ? 'primary' : 'secondary'}
-            size="sm"
-            onClick={() => setTheme('light')}
-          >
-            <Sun className="h-4 w-4" aria-hidden="true" />
-            Terang
-          </Button>
-          <Button
-            type="button"
-            variant={theme === 'dark' ? 'primary' : 'secondary'}
-            size="sm"
-            onClick={() => setTheme('dark')}
-          >
-            <Moon className="h-4 w-4" aria-hidden="true" />
-            Gelap
-          </Button>
-        </div>
       </section>
     </div>
   )

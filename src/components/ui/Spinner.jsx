@@ -15,9 +15,9 @@ export default function Spinner({ size = 'md', fullScreen = false, className = '
 
   if (fullScreen) {
     return (
-      <div className="min-h-screen flex flex-col items-center justify-center gap-3 bg-slate-50 dark:bg-slate-950 text-indigo-600 dark:text-indigo-400">
+      <div className="min-h-screen flex flex-col items-center justify-center gap-3 bg-[#0f072e] text-[#f5c542]">
         {spinner}
-        <p className="text-sm text-slate-500 dark:text-slate-400">Memuat...</p>
+        <p className="text-sm text-indigo-200/80">Memuat...</p>
       </div>
     )
   }

@@ -2,13 +2,13 @@ import Spinner from './Spinner.jsx'
 
 const VARIANT_CLASSES = {
   primary:
-    'bg-indigo-600 text-white hover:bg-indigo-700 focus-visible:ring-indigo-500 dark:bg-indigo-500 dark:hover:bg-indigo-600',
+    'bg-[#f5c542] text-[#140a42] font-semibold hover:bg-[#f7cf5e] focus-visible:ring-amber-300 shadow-[0_2px_0_#b98916]',
   secondary:
-    'bg-white text-slate-700 border border-slate-200 hover:bg-slate-50 focus-visible:ring-slate-400 dark:bg-slate-900 dark:text-slate-200 dark:border-slate-700 dark:hover:bg-slate-800',
+    'bg-[#241468] text-white border border-indigo-400/30 hover:bg-[#2d1a7f] focus-visible:ring-indigo-300',
   ghost:
-    'bg-transparent text-slate-600 hover:bg-slate-100 focus-visible:ring-slate-400 dark:text-slate-300 dark:hover:bg-slate-800',
+    'bg-transparent text-indigo-100 hover:bg-white/10 hover:text-white focus-visible:ring-indigo-300',
   danger:
-    'bg-red-600 text-white hover:bg-red-700 focus-visible:ring-red-500 dark:bg-red-500 dark:hover:bg-red-600',
+    'bg-red-600 text-white hover:bg-red-500 focus-visible:ring-red-400',
 }
 
 const SIZE_CLASSES = {
@@ -32,7 +32,7 @@ export default function Button({
     <button
       type={type}
       disabled={isDisabled}
-      className={`inline-flex items-center justify-center gap-2 rounded-lg font-medium transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-950 disabled:opacity-50 disabled:cursor-not-allowed ${VARIANT_CLASSES[variant] || VARIANT_CLASSES.primary} ${SIZE_CLASSES[size] || SIZE_CLASSES.md} ${className}`}
+      className={`inline-flex items-center justify-center gap-2 rounded-xl font-medium transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-[#0f072e] disabled:opacity-50 disabled:cursor-not-allowed ${VARIANT_CLASSES[variant] || VARIANT_CLASSES.primary} ${SIZE_CLASSES[size] || SIZE_CLASSES.md} ${className}`}
       {...props}
     >
       {loading && <Spinner size="sm" />}

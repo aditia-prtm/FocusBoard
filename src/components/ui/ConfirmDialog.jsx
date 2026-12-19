@@ -16,7 +16,7 @@ export default function ConfirmDialog({
     <Modal isOpen={isOpen} onClose={onClose} title={title} maxWidth="max-w-sm">
       <div className="space-y-5">
         {description && (
-          <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+          <p className="text-sm text-indigo-100/85 leading-relaxed">
             {description}
           </p>
         )}

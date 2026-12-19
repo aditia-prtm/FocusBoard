@@ -48,7 +48,7 @@ function ProjectForm({ project, onClose, onSubmit, loading }) {
       <div className="space-y-1.5">
         <label
           htmlFor="project-description"
-          className="block text-sm font-medium text-slate-700 dark:text-slate-200"
+          className="block text-sm font-medium text-indigo-100"
         >
           Deskripsi (opsional)
         </label>
@@ -58,12 +58,12 @@ function ProjectForm({ project, onClose, onSubmit, loading }) {
           placeholder="Catatan singkat tentang proyek ini..."
           value={description}
           onChange={(e) => setDescription(e.target.value)}
-          className="w-full rounded-lg border border-slate-200 dark:border-slate-700 px-3 py-2 text-sm bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
+          className="w-full rounded-xl border border-indigo-400/25 px-3 py-2 text-sm bg-[#14093d] text-white placeholder:text-indigo-300/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300"
         />
       </div>
 
       <div className="space-y-2">
-        <span className="block text-sm font-medium text-slate-700 dark:text-slate-200">
+        <span className="block text-sm font-medium text-indigo-100">
           Warna Proyek
         </span>
         <div className="flex flex-wrap gap-2">
@@ -77,9 +77,9 @@ function ProjectForm({ project, onClose, onSubmit, loading }) {
                 aria-label={`Pilih warna ${preset}`}
                 aria-pressed={selected}
                 style={{ backgroundColor: preset }}
-                className={`h-8 w-8 rounded-full flex items-center justify-center text-white cursor-pointer transition-transform focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-indigo-500 dark:focus-visible:ring-offset-slate-900 ${
+                className={`h-8 w-8 rounded-full flex items-center justify-center text-white cursor-pointer transition-transform focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-amber-300 focus-visible:ring-offset-[#1b0e52] ${
                   selected
-                    ? 'scale-110 ring-2 ring-slate-900 dark:ring-white ring-offset-2 dark:ring-offset-slate-900'
+                    ? 'scale-110 ring-2 ring-white ring-offset-2 ring-offset-[#1b0e52]'
                     : 'hover:scale-105'
                 }`}
               >

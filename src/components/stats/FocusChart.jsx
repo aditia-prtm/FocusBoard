@@ -12,9 +12,9 @@ import { formatDue } from '../../utils/dates.js'
 function CustomTooltip({ active, payload, label }) {
   if (!active || !payload?.length) return null
   return (
-    <div className="rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-2 shadow-md text-xs">
-      <p className="font-medium text-slate-900 dark:text-slate-100">{label}</p>
-      <p className="text-indigo-600 dark:text-indigo-400 font-semibold mt-0.5">
+    <div className="rounded-xl border border-indigo-400/30 bg-[#14093d] px-3 py-2 shadow-lg text-xs">
+      <p className="font-medium text-white">{label}</p>
+      <p className="text-[#f5c542] font-semibold mt-0.5">
         {payload[0].value} menit
       </p>
     </div>
@@ -28,10 +28,10 @@ export default function FocusChart({ data = [] }) {
   }))
 
   return (
-    <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 shadow-sm space-y-4">
+    <div className="rounded-2xl border border-indigo-400/20 bg-[#1b0e52] p-5 shadow-md space-y-4">
       <div>
-        <h2 className="text-lg font-medium">Waktu Fokus 7 Hari Terakhir</h2>
-        <p className="text-xs text-slate-500 dark:text-slate-400">
+        <h2 className="text-lg font-semibold text-white">Waktu Fokus 7 Hari Terakhir</h2>
+        <p className="text-xs text-indigo-200/75">
           Total menit fokus per hari (WIB)
         </p>
       </div>
@@ -45,28 +45,28 @@ export default function FocusChart({ data = [] }) {
             <CartesianGrid
               strokeDasharray="3 3"
               vertical={false}
-              stroke="#94a3b8"
+              stroke="#818cf8"
               strokeOpacity={0.2}
             />
             <XAxis
               dataKey="label"
-              tick={{ fontSize: 12, fill: '#64748b' }}
+              tick={{ fontSize: 12, fill: '#c7d2fe' }}
               axisLine={false}
               tickLine={false}
             />
             <YAxis
               allowDecimals={false}
-              tick={{ fontSize: 12, fill: '#64748b' }}
+              tick={{ fontSize: 12, fill: '#c7d2fe' }}
               axisLine={false}
               tickLine={false}
             />
             <Tooltip
               content={<CustomTooltip />}
-              cursor={{ fill: 'rgba(99, 102, 241, 0.08)' }}
+              cursor={{ fill: 'rgba(245, 197, 66, 0.1)' }}
             />
             <Bar
               dataKey="minutes"
-              fill="#6366f1"
+              fill="#f5c542"
               radius={[6, 6, 0, 0]}
               maxBarSize={42}
             />

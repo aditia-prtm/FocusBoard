@@ -1,9 +1,11 @@
+import { motion } from 'framer-motion'
+
 const ACCENT_CLASSES = {
-  default: 'text-slate-900 dark:text-slate-100',
-  indigo: 'text-indigo-600 dark:text-indigo-400',
-  emerald: 'text-emerald-600 dark:text-emerald-400',
-  amber: 'text-amber-500 dark:text-amber-400',
-  red: 'text-red-600 dark:text-red-400',
+  default: 'text-white',
+  indigo: 'text-indigo-300',
+  emerald: 'text-emerald-300',
+  amber: 'text-[#f5c542]',
+  red: 'text-red-300',
 }
 
 export default function StatCard({
@@ -13,24 +15,28 @@ export default function StatCard({
   accent = 'default',
 }) {
   return (
-    <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 shadow-sm flex items-start justify-between gap-3">
+    <motion.div
+      whileHover={{ y: -2 }}
+      transition={{ type: 'spring', stiffness: 380, damping: 26 }}
+      className="rounded-2xl border border-indigo-400/20 bg-[#1b0e52] p-5 shadow-md flex items-start justify-between gap-3"
+    >
       <div className="space-y-1">
         <p
-          className={`text-3xl font-semibold tabular-nums ${
+          className={`text-3xl font-bold tabular-nums ${
             ACCENT_CLASSES[accent] || ACCENT_CLASSES.default
           }`}
         >
           {value}
         </p>
-        <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
+        <p className="text-xs font-medium text-indigo-200/80">
           {label}
         </p>
       </div>
       {Icon && (
-        <div className="h-9 w-9 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 flex items-center justify-center shrink-0">
+        <div className="h-9 w-9 rounded-xl bg-[#241468] border border-indigo-400/20 text-[#f5c542] flex items-center justify-center shrink-0">
           <Icon className="h-4 w-4" aria-hidden="true" />
         </div>
       )}
-    </div>
+    </motion.div>
   )
 }

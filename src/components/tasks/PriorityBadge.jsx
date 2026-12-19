@@ -3,17 +3,15 @@ import { PRIORITY } from '../../utils/constants.js'
 const PRIORITY_STYLES = {
   [PRIORITY.LOW]: {
     label: 'Rendah',
-    className:
-      'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300',
+    className: 'bg-[#241468] text-indigo-200 border border-indigo-400/20',
   },
   [PRIORITY.MEDIUM]: {
     label: 'Sedang',
-    className:
-      'bg-amber-50 text-amber-700 dark:bg-amber-950/60 dark:text-amber-300',
+    className: 'bg-amber-400/15 text-amber-200 border border-amber-300/30',
   },
   [PRIORITY.HIGH]: {
     label: 'Tinggi',
-    className: 'bg-red-50 text-red-700 dark:bg-red-950/60 dark:text-red-300',
+    className: 'bg-red-500/20 text-red-200 border border-red-400/30',
   },
 }
 

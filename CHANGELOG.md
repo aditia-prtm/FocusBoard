@@ -2,6 +2,15 @@
 
 Semua perubahan penting pada proyek FocusBoard dicatat di file ini.
 
+## [2026-12-19] - Pembaruan Landing Page Interaktif
+### Added
+- Memasang `framer-motion` (dicatat di `docs/ARCHITECTURE.md` bagian Catatan keputusan).
+- Membuat `src/components/landing/HeroScene.jsx` dengan latar langit malam indigo, bukit parallax scroll, demo timer Pomodoro & mini-Kanban interaktif, serta karakter FocusBuddy yang merespons aksi pengguna.
+- Membuat `src/components/landing/WorkflowShowcase.jsx` untuk pemilih langkah interaktif (`#cara-kerja`) dan `src/components/landing/FaqSection.jsx` (`#faq`) dengan akordeon keyboard-friendly.
+
+### Changed
+- Memperbarui `src/pages/LandingPage.jsx` dengan `MotionConfig reducedMotion="user"`, navbar responsif dengan drawer mobile, seksi fitur variatif, serta menyatukan seluruh landing page dan aplikasi (Dashboard, Proyek, Kanban, Statistik, Pengaturan, Auth, dan UI kit) ke palet tunggal Deep Indigo Twilight (`#0f072e` / `#1b0e52` / `#f5c542`) tanpa toggle light/dark mode (`ThemeContext.jsx` dihapus).
+
 ## [Phase 0] - 2026-12-16
 ### Added
 - Memasang seluruh dependency utama sesuai `ARCHITECTURE.md` (`@supabase/supabase-js`, `@tanstack/react-query`, `react-router-dom`, `@dnd-kit/core`, `@dnd-kit/sortable`, `@dnd-kit/utilities`, `recharts`, `lucide-react`, `date-fns`, `react-hot-toast`).
