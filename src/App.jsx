@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react'
 import { Navigate, Outlet, Route, Routes } from 'react-router-dom'
 import { MotionConfig } from 'framer-motion'
 import { useAuth } from './contexts/AuthContext.jsx'
@@ -14,20 +15,22 @@ import StatsPage from './pages/StatsPage.jsx'
 import ProfilePage from './pages/ProfilePage.jsx'
 import NotFoundPage from './pages/NotFoundPage.jsx'
 
-function RootRoute() {
+const MIN_LOADING_MS = 750
+
+function RootRoute({ ready }) {
   const { user, loading } = useAuth()
 
-  if (loading) {
+  if (loading || !ready) {
     return null
   }
 
   return user ? <AppLayout /> : <LandingPage />
 }
 
-function PublicOnlyRoute() {
+function PublicOnlyRoute({ ready }) {
   const { user, loading } = useAuth()
 
-  if (loading) {
+  if (loading || !ready) {
     return null
   }
 
@@ -36,17 +39,27 @@ function PublicOnlyRoute() {
 
 export default function App() {
   const { loading } = useAuth()
+  const [minDelayDone, setMinDelayDone] = useState(false)
+
+  useEffect(() => {
+    const timerId = window.setTimeout(() => {
+      setMinDelayDone(true)
+    }, MIN_LOADING_MS)
+    return () => window.clearTimeout(timerId)
+  }, [])
+
+  const showLoading = loading || !minDelayDone
 
   return (
     <MotionConfig reducedMotion="user">
-      <LoadingScreen isVisible={loading} />
+      <LoadingScreen isVisible={showLoading} />
 
       <Routes>
-        <Route path="/" element={<RootRoute />}>
+        <Route path="/" element={<RootRoute ready={minDelayDone} />}>
           <Route index element={<DashboardPage />} />
         </Route>
 
-        <Route element={<PublicOnlyRoute />}>
+        <Route element={<PublicOnlyRoute ready={minDelayDone} />}>
           <Route path="/login" element={<LoginPage />} />
           <Route path="/register" element={<RegisterPage />} />
         </Route>
