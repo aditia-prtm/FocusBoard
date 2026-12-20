@@ -6,6 +6,7 @@ export default function Input({
   error,
   id,
   type = 'text',
+  icon: Icon,
   className = '',
   ...props
 }) {
@@ -21,22 +22,28 @@ export default function Input({
       {label && (
         <label
           htmlFor={inputId}
-          className="block text-sm font-medium text-indigo-100"
+          className="block text-sm font-semibold text-white"
         >
           {label}
         </label>
       )}
-      <div className="relative">
+      <div className="relative group">
+        {Icon && (
+          <Icon
+            className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 h-5 w-5 text-[#7f74d6] group-focus-within:text-[#f5c542] transition-colors"
+            aria-hidden="true"
+          />
+        )}
         <input
           id={inputId}
           type={resolvedType}
           aria-invalid={error ? 'true' : undefined}
-          className={`w-full rounded-xl border px-3 py-2 text-sm bg-[#14093d] text-white placeholder:text-indigo-300/50 focus-visible:outline-none focus-visible:ring-2 transition-colors ${
-            isPassword ? 'pr-10' : ''
-          } ${
+          className={`w-full h-12 rounded-xl border text-base sm:text-sm bg-[#0f0838] text-white placeholder:text-[#5f54b8] focus-visible:outline-none focus-visible:ring-2 transition-colors ${
+            Icon ? 'pl-11' : 'px-3.5'
+          } ${isPassword ? 'pr-12' : 'pr-3.5'} ${
             error
-              ? 'border-red-400 focus-visible:ring-red-400'
-              : 'border-indigo-400/25 focus-visible:ring-amber-300'
+              ? 'border-[#ff6b86] focus-visible:ring-[#ff6b86]'
+              : 'border-[#2f2490] focus-visible:border-[#f5c542] focus-visible:ring-[#f5c542]/40'
           } ${className}`}
           {...props}
         />
@@ -47,18 +54,18 @@ export default function Input({
             onClick={() => setShowPassword((prev) => !prev)}
             aria-label={showPassword ? 'Sembunyikan kata sandi' : 'Lihat kata sandi'}
             aria-pressed={showPassword}
-            className="absolute right-1.5 top-1/2 -translate-y-1/2 h-8 w-8 rounded-lg flex items-center justify-center text-indigo-200/80 hover:text-white hover:bg-white/10 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300"
+            className="absolute right-2 top-1/2 -translate-y-1/2 h-9 w-9 rounded-lg flex items-center justify-center text-[#9a8fe8] hover:text-white hover:bg-white/10 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f5c542]"
           >
             {showPassword ? (
-              <EyeOff className="h-4 w-4" aria-hidden="true" />
+              <EyeOff className="h-5 w-5" aria-hidden="true" />
             ) : (
-              <Eye className="h-4 w-4" aria-hidden="true" />
+              <Eye className="h-5 w-5" aria-hidden="true" />
             )}
           </button>
         )}
       </div>
       {error && (
-        <p className="text-xs text-red-300">{error}</p>
+        <p className="text-xs text-[#ffb3c0]">{error}</p>
       )}
     </div>
   )
