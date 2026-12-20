@@ -9,6 +9,7 @@ import { useProfile } from '../../hooks/useProfile.js'
 import Sidebar from './Sidebar.jsx'
 import MobileBottomNav from './MobileBottomNav.jsx'
 import FocusBar from '../focus/FocusBar.jsx'
+import ConfirmDialog from '../ui/ConfirmDialog.jsx'
 
 export default function AppLayout() {
   const { user, signOut } = useAuth()
@@ -17,6 +18,7 @@ export default function AppLayout() {
   const navigate = useNavigate()
 
   const [menuOpen, setMenuOpen] = useState(false)
+  const [confirmLogoutOpen, setConfirmLogoutOpen] = useState(false)
   const [loggingOut, setLoggingOut] = useState(false)
   const menuContainerRef = useRef(null)
 
@@ -59,6 +61,7 @@ export default function AppLayout() {
     setLoggingOut(true)
     try {
       await signOut()
+      setConfirmLogoutOpen(false)
       setMenuOpen(false)
       toast.success('Berhasil keluar.')
     } catch {
@@ -155,11 +158,14 @@ export default function AppLayout() {
                       type="button"
                       role="menuitem"
                       disabled={loggingOut}
-                      onClick={handleSignOut}
+                      onClick={() => {
+                        setMenuOpen(false)
+                        setConfirmLogoutOpen(true)
+                      }}
                       className="w-full flex items-center gap-2.5 px-3 h-11 rounded-xl text-sm font-semibold text-[#ff8fab] hover:bg-[#2b1040] transition-colors cursor-pointer disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f5c542]"
                     >
                       <LogOut className="h-4 w-4" aria-hidden="true" />
-                      <span>{loggingOut ? 'Keluar...' : 'Keluar'}</span>
+                      <span>Keluar</span>
                     </button>
                   </motion.div>
                 )}
@@ -179,6 +185,16 @@ export default function AppLayout() {
         </div>
 
         <MobileBottomNav />
+
+        <ConfirmDialog
+          isOpen={confirmLogoutOpen}
+          onClose={() => setConfirmLogoutOpen(false)}
+          onConfirm={handleSignOut}
+          title="Keluar dari Akun"
+          description="Yakin ingin keluar dari akun FocusBoard?"
+          confirmLabel="Keluar"
+          loading={loggingOut}
+        />
       </div>
     </MotionConfig>
   )
