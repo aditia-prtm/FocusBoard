@@ -16,6 +16,7 @@ import { useFocusTimer } from '../../contexts/FocusTimerContext.jsx'
 import { useProjects } from '../../hooks/useProjects.js'
 import { useProfile } from '../../hooks/useProfile.js'
 import { formatMMSS } from '../../utils/dates.js'
+import ConfirmDialog from '../ui/ConfirmDialog.jsx'
 
 const NAV_ITEMS = [
   { to: '/', label: 'Dashboard', icon: LayoutDashboard, end: true },
@@ -29,6 +30,7 @@ export default function Sidebar() {
   const { data: projects = [] } = useProjects(false)
   const { timer, remainingSec, isRunning, stopTimer } = useFocusTimer()
   const [collapsed, setCollapsed] = useState(false)
+  const [confirmLogoutOpen, setConfirmLogoutOpen] = useState(false)
   const [loggingOut, setLoggingOut] = useState(false)
 
   const displayName =
@@ -48,6 +50,7 @@ export default function Sidebar() {
     setLoggingOut(true)
     try {
       await signOut()
+      setConfirmLogoutOpen(false)
       toast.success('Berhasil keluar.')
     } catch {
       toast.error('Gagal keluar. Silakan coba lagi.')
@@ -240,7 +243,7 @@ export default function Sidebar() {
             <button
               type="button"
               disabled={loggingOut}
-              onClick={handleSignOut}
+              onClick={() => setConfirmLogoutOpen(true)}
               aria-label="Keluar dari akun"
               title="Keluar"
               className="w-10 h-10 rounded-xl text-[#c9c2f5] hover:bg-[#221783] hover:text-white grid place-items-center shrink-0 cursor-pointer disabled:opacity-50 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f5c542]"
@@ -250,6 +253,16 @@ export default function Sidebar() {
           </div>
         </div>
       </div>
+
+      <ConfirmDialog
+        isOpen={confirmLogoutOpen}
+        onClose={() => setConfirmLogoutOpen(false)}
+        onConfirm={handleSignOut}
+        title="Keluar dari Akun"
+        description="Yakin ingin keluar dari akun FocusBoard?"
+        confirmLabel="Keluar"
+        loading={loggingOut}
+      />
     </aside>
   )
 }

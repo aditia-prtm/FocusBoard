@@ -12,6 +12,7 @@ import {
   TIMEZONE,
 } from '../utils/constants.js'
 import Button from '../components/ui/Button.jsx'
+import ConfirmDialog from '../components/ui/ConfirmDialog.jsx'
 import Input from '../components/ui/Input.jsx'
 import Spinner from '../components/ui/Spinner.jsx'
 
@@ -225,6 +226,7 @@ export default function ProfilePage() {
   } = useSettings()
   const updateProfileMutation = useUpdateProfile()
   const updateSettingsMutation = useUpdateSettings()
+  const [confirmLogoutOpen, setConfirmLogoutOpen] = useState(false)
   const [loggingOut, setLoggingOut] = useState(false)
 
   const displayName =
@@ -239,6 +241,7 @@ export default function ProfilePage() {
     setLoggingOut(true)
     try {
       await signOut()
+      setConfirmLogoutOpen(false)
       toast.success('Berhasil keluar.')
     } catch {
       toast.error('Gagal keluar. Silakan coba lagi.')
@@ -374,12 +377,22 @@ export default function ProfilePage() {
           variant="secondary"
           size="sm"
           loading={loggingOut}
-          onClick={handleSignOut}
+          onClick={() => setConfirmLogoutOpen(true)}
         >
           <LogOut className="h-4 w-4" aria-hidden="true" />
           Keluar dari Akun
         </Button>
       </section>
+
+      <ConfirmDialog
+        isOpen={confirmLogoutOpen}
+        onClose={() => setConfirmLogoutOpen(false)}
+        onConfirm={handleSignOut}
+        title="Keluar dari Akun"
+        description="Yakin ingin keluar dari akun FocusBoard?"
+        confirmLabel="Keluar"
+        loading={loggingOut}
+      />
     </motion.div>
   )
 }
