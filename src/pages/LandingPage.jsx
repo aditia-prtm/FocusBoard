@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { AnimatePresence, MotionConfig, motion } from 'framer-motion'
-import { CheckSquare, Flame, Kanban, Menu, Timer, X } from 'lucide-react'
+import { Flame, Kanban, Menu, Timer, X } from 'lucide-react'
 import HeroScene from '../components/landing/HeroScene.jsx'
 import WorkflowShowcase from '../components/landing/WorkflowShowcase.jsx'
 import FaqSection from '../components/landing/FaqSection.jsx'
@@ -43,12 +43,16 @@ export default function LandingPage() {
           <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
             <Link
               to="/"
-              className="flex items-center gap-2.5 font-extrabold text-lg tracking-tight focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300 rounded-lg px-1"
+              aria-label="FocusBoard Beranda"
+              className="flex items-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300 rounded-lg px-1 py-1"
             >
-              <span className="h-9 w-9 rounded-xl bg-[#F6C945] text-[#1A1250] flex items-center justify-center shadow-sm">
-                <CheckSquare className="h-5 w-5" aria-hidden="true" />
-              </span>
-              <span>FocusBoard</span>
+              <img
+                src="/logo-horizontal-dark.png"
+                alt="FocusBoard"
+                width={168}
+                height={32}
+                className="h-8 w-auto object-contain"
+              />
             </Link>
 
             <nav className="hidden md:flex items-center gap-8" aria-label="Navigasi utama">

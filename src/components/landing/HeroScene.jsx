@@ -208,11 +208,6 @@ export default function HeroScene({ onNavigate }) {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
           >
-            <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#F6C945]/12 border border-[#F6C945]/35 text-[#F6D77A] text-xs font-bold">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#F6C945]" />
-              Untuk mahasiswa dan project pribadi
-            </span>
-
             <h1 className="mt-4 text-3xl sm:text-4xl lg:text-[46px] xl:text-[52px] leading-[1.08] font-extrabold tracking-[-0.025em] text-white">
               Selesaikan tugas tanpa drama{' '}
               <span className="relative inline-block text-[#F6C945]">

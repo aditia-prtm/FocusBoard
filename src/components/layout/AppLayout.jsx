@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Link, Outlet } from 'react-router-dom'
-import { CheckSquare, LogOut } from 'lucide-react'
+import { LogOut } from 'lucide-react'
 import { MotionConfig } from 'framer-motion'
 import toast from 'react-hot-toast'
 import { useAuth } from '../../contexts/AuthContext.jsx'
@@ -34,11 +34,18 @@ export default function AppLayout() {
 
         <div className="flex-1 flex flex-col min-w-0">
           <header className="lg:hidden sticky top-0 z-30 h-14 px-4 flex items-center justify-between gap-3 border-b border-indigo-400/15 bg-[#14093d]/95 backdrop-blur-md">
-            <Link to="/" className="flex items-center gap-2 font-bold text-base text-white">
-              <span className="h-7 w-7 rounded-lg bg-[#f5c542] text-[#140a42] flex items-center justify-center">
-                <CheckSquare className="h-4 w-4" aria-hidden="true" />
-              </span>
-              <span>FocusBoard</span>
+            <Link
+              to="/"
+              aria-label="FocusBoard Dashboard"
+              className="flex items-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300 rounded-lg py-1"
+            >
+              <img
+                src="/logo-horizontal-dark.png"
+                alt="FocusBoard"
+                width={147}
+                height={28}
+                className="h-7 w-auto object-contain"
+              />
             </Link>
 
             <Button

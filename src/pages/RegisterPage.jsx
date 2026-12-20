@@ -1,6 +1,5 @@
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
-import { CheckSquare } from 'lucide-react'
 import { MotionConfig, motion } from 'framer-motion'
 import toast from 'react-hot-toast'
 import { useAuth } from '../contexts/AuthContext.jsx'
@@ -56,12 +55,16 @@ export default function RegisterPage() {
           <div className="text-center space-y-2">
             <Link
               to="/"
-              className="inline-flex items-center gap-2.5 font-bold text-xl text-white"
+              aria-label="FocusBoard Beranda"
+              className="inline-flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300 rounded-lg p-1"
             >
-              <span className="h-9 w-9 rounded-xl bg-[#f5c542] text-[#140a42] flex items-center justify-center">
-                <CheckSquare className="h-5 w-5" aria-hidden="true" />
-              </span>
-              <span>FocusBoard</span>
+              <img
+                src="/logo-horizontal-dark.png"
+                alt="FocusBoard"
+                width={189}
+                height={36}
+                className="h-9 w-auto object-contain"
+              />
             </Link>
             <h1 className="text-2xl font-bold text-white">Buat akun baru</h1>
             <p className="text-sm text-indigo-200/80">

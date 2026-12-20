@@ -2,7 +2,6 @@ import { useState } from 'react'
 import { NavLink } from 'react-router-dom'
 import {
   BarChart3,
-  CheckSquare,
   FolderKanban,
   LayoutDashboard,
   LogOut,
@@ -41,12 +40,16 @@ export default function Sidebar() {
         <div className="flex items-center h-16 px-4 border-b border-indigo-400/15">
           <NavLink
             to="/"
-            className="flex items-center gap-2.5 font-bold text-base text-white"
+            aria-label="FocusBoard Dashboard"
+            className="flex items-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300 rounded-lg py-1"
           >
-            <span className="h-8 w-8 rounded-xl bg-[#f5c542] text-[#140a42] flex items-center justify-center">
-              <CheckSquare className="h-5 w-5" aria-hidden="true" />
-            </span>
-            <span>FocusBoard</span>
+            <img
+              src="/logo-horizontal-dark.png"
+              alt="FocusBoard"
+              width={168}
+              height={32}
+              className="h-8 w-auto object-contain"
+            />
           </NavLink>
         </div>
 
