@@ -1,5 +1,8 @@
-import { Link, Outlet } from 'react-router-dom'
-import { MotionConfig } from 'framer-motion'
+import { useEffect, useRef, useState } from 'react'
+import { Link, Outlet, useNavigate } from 'react-router-dom'
+import { AnimatePresence, MotionConfig, motion } from 'framer-motion'
+import { LogOut, User } from 'lucide-react'
+import toast from 'react-hot-toast'
 import { useAuth } from '../../contexts/AuthContext.jsx'
 import { useFocusTimer } from '../../contexts/FocusTimerContext.jsx'
 import { useProfile } from '../../hooks/useProfile.js'
@@ -8,9 +11,14 @@ import MobileBottomNav from './MobileBottomNav.jsx'
 import FocusBar from '../focus/FocusBar.jsx'
 
 export default function AppLayout() {
-  const { user } = useAuth()
+  const { user, signOut } = useAuth()
   const { data: profile } = useProfile()
   const { isRunning } = useFocusTimer()
+  const navigate = useNavigate()
+
+  const [menuOpen, setMenuOpen] = useState(false)
+  const [loggingOut, setLoggingOut] = useState(false)
+  const menuContainerRef = useRef(null)
 
   const displayName =
     profile?.full_name ||
@@ -19,6 +27,46 @@ export default function AppLayout() {
     'Pengguna'
   const avatarInitial = displayName.charAt(0).toUpperCase()
   const avatarColor = profile?.avatar_color || '#6c5ce7'
+
+  useEffect(() => {
+    if (!menuOpen) return undefined
+
+    function handlePointerDown(event) {
+      if (menuContainerRef.current && !menuContainerRef.current.contains(event.target)) {
+        setMenuOpen(false)
+      }
+    }
+
+    function handleKeyDown(event) {
+      if (event.key === 'Escape') {
+        setMenuOpen(false)
+      }
+    }
+
+    document.addEventListener('mousedown', handlePointerDown)
+    document.addEventListener('touchstart', handlePointerDown)
+    window.addEventListener('keydown', handleKeyDown)
+
+    return () => {
+      document.removeEventListener('mousedown', handlePointerDown)
+      document.removeEventListener('touchstart', handlePointerDown)
+      window.removeEventListener('keydown', handleKeyDown)
+    }
+  }, [menuOpen])
+
+  async function handleSignOut() {
+    if (loggingOut) return
+    setLoggingOut(true)
+    try {
+      await signOut()
+      setMenuOpen(false)
+      toast.success('Berhasil keluar.')
+    } catch {
+      toast.error('Gagal keluar. Silakan coba lagi.')
+    } finally {
+      setLoggingOut(false)
+    }
+  }
 
   return (
     <MotionConfig reducedMotion="user">
@@ -61,14 +109,62 @@ export default function AppLayout() {
               />
             </Link>
 
-            <Link
-              to="/profile"
-              aria-label={`Akun ${displayName}`}
-              className="w-11 h-11 rounded-full grid place-items-center font-extrabold text-base text-white shrink-0 transition-transform active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f5c542]"
-              style={{ backgroundColor: avatarColor }}
-            >
-              {avatarInitial}
-            </Link>
+            <div ref={menuContainerRef} className="relative">
+              <button
+                type="button"
+                onClick={() => setMenuOpen((prev) => !prev)}
+                aria-label={`Menu akun ${displayName}`}
+                aria-haspopup="menu"
+                aria-expanded={menuOpen}
+                className="w-11 h-11 rounded-full grid place-items-center font-extrabold text-base text-white shrink-0 transition-transform active:scale-95 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f5c542]"
+                style={{ backgroundColor: avatarColor }}
+              >
+                {avatarInitial}
+              </button>
+
+              <AnimatePresence>
+                {menuOpen && (
+                  <motion.div
+                    role="menu"
+                    aria-label="Menu akun"
+                    initial={{ opacity: 0, y: -6, scale: 0.96 }}
+                    animate={{ opacity: 1, y: 0, scale: 1 }}
+                    exit={{ opacity: 0, y: -6, scale: 0.96 }}
+                    transition={{ duration: 0.16, ease: [0.22, 1, 0.36, 1] }}
+                    className="absolute right-0 mt-2 w-52 rounded-2xl border border-[#3b2cb0] bg-[#1a1150] p-1.5 shadow-2xl z-50"
+                  >
+                    <div className="px-3 py-2 border-b border-[#2f2380] mb-1">
+                      <p className="text-sm font-bold text-white truncate">{displayName}</p>
+                      <p className="text-xs text-[#b4acf0] truncate">{user?.email}</p>
+                    </div>
+
+                    <button
+                      type="button"
+                      role="menuitem"
+                      onClick={() => {
+                        setMenuOpen(false)
+                        navigate('/profile')
+                      }}
+                      className="w-full flex items-center gap-2.5 px-3 h-11 rounded-xl text-sm font-semibold text-white hover:bg-[#221783] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f5c542]"
+                    >
+                      <User className="h-4 w-4 text-[#f5c542]" aria-hidden="true" />
+                      <span>Profil</span>
+                    </button>
+
+                    <button
+                      type="button"
+                      role="menuitem"
+                      disabled={loggingOut}
+                      onClick={handleSignOut}
+                      className="w-full flex items-center gap-2.5 px-3 h-11 rounded-xl text-sm font-semibold text-[#ff8fab] hover:bg-[#2b1040] transition-colors cursor-pointer disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f5c542]"
+                    >
+                      <LogOut className="h-4 w-4" aria-hidden="true" />
+                      <span>{loggingOut ? 'Keluar...' : 'Keluar'}</span>
+                    </button>
+                  </motion.div>
+                )}
+              </AnimatePresence>
+            </div>
           </header>
 
           <FocusBar />
