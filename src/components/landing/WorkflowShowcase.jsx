@@ -169,7 +169,7 @@ export default function WorkflowShowcase() {
                           Tersimpan otomatis saat selesai atau berhenti setelah 1 menit
                         </p>
                       </div>
-                      <span className="font-mono text-3xl font-bold tabular-nums text-[#f5c542]">
+                      <span className="text-3xl font-bold tabular-nums text-[#f5c542]">
                         25:00
                       </span>
                     </div>

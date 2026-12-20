@@ -34,7 +34,7 @@ export default function FocusBar() {
         </div>
 
         <div className="flex items-center gap-3 shrink-0">
-          <span className="font-mono text-base font-bold tabular-nums text-[#f5c542]">
+          <span className="text-base font-bold tabular-nums text-[#f5c542]">
             {formatMMSS(remainingSec)}
           </span>
           <Button

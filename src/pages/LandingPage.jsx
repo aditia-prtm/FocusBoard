@@ -185,7 +185,7 @@ export default function LandingPage() {
                       <p className="text-[11px] font-medium text-[#f5c542]">Sedang Fokus</p>
                       <p className="text-sm font-semibold truncate">Implementasi API Proyek</p>
                     </div>
-                    <span className="font-mono text-xl font-bold tabular-nums text-[#f5c542] shrink-0">
+                    <span className="text-xl font-bold tabular-nums text-[#f5c542] shrink-0">
                       18:42
                     </span>
                   </div>

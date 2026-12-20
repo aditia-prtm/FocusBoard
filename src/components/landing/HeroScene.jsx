@@ -200,7 +200,7 @@ export default function HeroScene() {
                 </div>
 
                 <div className="flex items-center gap-2 shrink-0">
-                  <span className="font-mono text-lg font-bold tabular-nums text-white">
+                  <span className="text-lg font-bold tabular-nums text-white">
                     {formatDemoTime(secondsLeft)}
                   </span>
                   <button
