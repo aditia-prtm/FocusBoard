@@ -48,10 +48,10 @@ export default function TaskCard({ task, onClick, isOverlay = false }) {
           onClick(task)
         }
       }}
-      className={`rounded-xl border border-indigo-400/20 bg-[#1b0e52] p-3.5 shadow-sm select-none touch-manipulation transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300 ${
+      className={`rounded-2xl border border-[#2f2380] bg-[#1a1150] p-3.5 shadow-sm select-none touch-manipulation transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f5c542] ${
         isOverlay
           ? 'shadow-xl rotate-2 cursor-grabbing border-[#f5c542]'
-          : 'cursor-grab hover:border-indigo-300/45 hover:bg-[#221266]'
+          : 'cursor-grab hover:border-[#4a3bd0] hover:bg-[#221783]/70'
       } ${isDragging ? 'opacity-40' : ''}`}
     >
       <p

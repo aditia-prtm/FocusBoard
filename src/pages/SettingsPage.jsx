@@ -76,14 +76,14 @@ export default function SettingsPage() {
   return (
     <div className="max-w-2xl space-y-6">
       <div>
-        <h1 className="text-2xl font-bold text-white">Pengaturan</h1>
-        <p className="text-sm text-indigo-200/80">
+        <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">Pengaturan</h1>
+        <p className="text-sm text-[#c9c2f5] mt-1">
           Atur durasi sesi fokus dan istirahat sesuai ritme kerjamu.
         </p>
       </div>
 
-      <section className="rounded-2xl border border-indigo-400/20 bg-[#1b0e52] p-6 shadow-md space-y-4">
-        <h2 className="text-lg font-semibold text-white">Timer Fokus (Pomodoro)</h2>
+      <section className="rounded-3xl border border-[#2f2380] bg-[#1a1150] p-6 shadow-md space-y-4">
+        <h2 className="text-lg font-extrabold text-white">Timer Fokus (Pomodoro)</h2>
 
         {isLoading ? (
           <div className="py-4 flex items-center gap-2 text-sm text-indigo-200/80">

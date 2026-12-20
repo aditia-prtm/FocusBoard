@@ -10,7 +10,7 @@ export default function ProjectCard({
 }) {
   return (
     <article
-      className={`rounded-2xl border border-indigo-400/20 bg-[#1b0e52] p-5 shadow-md flex flex-col justify-between gap-4 transition-opacity ${
+      className={`rounded-3xl border border-[#2f2380] bg-[#1a1150] p-5 flex flex-col justify-between gap-4 transition-all hover:border-[#3b2cb0] ${
         project.is_archived ? 'opacity-75' : ''
       }`}
     >
@@ -48,7 +48,7 @@ export default function ProjectCard({
         )}
       </div>
 
-      <div className="flex items-center justify-between pt-3 border-t border-indigo-400/15">
+      <div className="flex items-center justify-between pt-3 border-t border-[#2f2380]">
         <Link
           to={`/projects/${project.id}`}
           className="inline-flex items-center gap-1 text-xs font-semibold text-[#f5c542] hover:text-[#f7cf5e] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300 rounded"

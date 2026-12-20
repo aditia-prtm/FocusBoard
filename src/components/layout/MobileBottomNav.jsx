@@ -1,48 +1,43 @@
 import { NavLink } from 'react-router-dom'
-import { motion } from 'framer-motion'
-import { BarChart3, FolderKanban, LayoutDashboard, Settings } from 'lucide-react'
+import { BarChart3, FolderKanban, LayoutDashboard, User } from 'lucide-react'
 
 const TAB_ITEMS = [
   { to: '/', label: 'Dashboard', icon: LayoutDashboard, end: true },
   { to: '/projects', label: 'Proyek', icon: FolderKanban },
   { to: '/stats', label: 'Statistik', icon: BarChart3 },
-  { to: '/settings', label: 'Pengaturan', icon: Settings },
+  { to: '/profile', label: 'Profil', icon: User },
 ]
 
 export default function MobileBottomNav() {
   return (
     <nav
       aria-label="Navigasi utama mobile"
-      className="lg:hidden fixed bottom-0 inset-x-0 z-40 h-16 border-t border-indigo-400/20 bg-[#14093d]/95 backdrop-blur-md px-2 pb-[env(safe-area-inset-bottom)]"
+      className="lg:hidden fixed bottom-0 inset-x-0 z-40 h-20 border-t border-[#2a1f6e] bg-[#120a35] px-2 pt-2.5 pb-[max(14px,env(safe-area-inset-bottom))]"
     >
-      <ul className="h-full max-w-md mx-auto grid grid-cols-4 items-center gap-1">
+      <ul className="h-full max-w-md mx-auto grid grid-cols-4 items-center">
         {TAB_ITEMS.map((item) => {
           const Icon = item.icon
           return (
-            <li key={item.to} className="h-full flex items-center justify-center">
+            <li key={item.to} className="flex items-center justify-center">
               <NavLink
                 to={item.to}
                 end={item.end}
-                className="relative flex flex-col items-center justify-center gap-1 w-full h-12 rounded-xl text-[11px] font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300"
+                className="flex flex-col items-center gap-1 min-h-12 w-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f5c542] rounded-xl"
               >
                 {({ isActive }) => (
                   <>
-                    {isActive && (
-                      <motion.span
-                        layoutId="mobile-bottom-nav-active"
-                        transition={{ type: 'spring', stiffness: 420, damping: 32 }}
-                        className="absolute inset-x-2 inset-y-0.5 rounded-xl bg-[#241468] border border-indigo-300/20"
-                      />
-                    )}
-                    <Icon
-                      className={`relative z-10 h-5 w-5 transition-colors ${
-                        isActive ? 'text-[#f5c542]' : 'text-indigo-200/75'
-                      }`}
-                      aria-hidden="true"
-                    />
                     <span
-                      className={`relative z-10 leading-none transition-colors ${
-                        isActive ? 'text-[#f5c542] font-semibold' : 'text-indigo-200/75'
+                      className={`w-14 h-8 rounded-2xl grid place-items-center transition-colors ${
+                        isActive
+                          ? 'bg-[#f5c542] text-[#1a1040]'
+                          : 'text-[#c9c2f5]'
+                      }`}
+                    >
+                      <Icon className="h-[22px] w-[22px]" aria-hidden="true" />
+                    </span>
+                    <span
+                      className={`text-xs font-semibold leading-none ${
+                        isActive ? 'text-white' : 'text-[#c9c2f5]'
                       }`}
                     >
                       {item.label}

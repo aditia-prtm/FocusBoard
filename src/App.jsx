@@ -11,6 +11,7 @@ import ProjectsPage from './pages/ProjectsPage.jsx'
 import ProjectBoardPage from './pages/ProjectBoardPage.jsx'
 import StatsPage from './pages/StatsPage.jsx'
 import SettingsPage from './pages/SettingsPage.jsx'
+import ProfilePage from './pages/ProfilePage.jsx'
 import NotFoundPage from './pages/NotFoundPage.jsx'
 
 function RootRoute() {
@@ -52,6 +53,7 @@ export default function App() {
           <Route path="/projects/:projectId" element={<ProjectBoardPage />} />
           <Route path="/stats" element={<StatsPage />} />
           <Route path="/settings" element={<SettingsPage />} />
+          <Route path="/profile" element={<ProfilePage />} />
         </Route>
       </Route>
 

@@ -73,8 +73,8 @@ export default function ProjectsPage() {
     >
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold text-white">Proyek</h1>
-          <p className="text-sm text-indigo-200/80">
+          <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">Proyek</h1>
+          <p className="text-sm text-[#c9c2f5] mt-1">
             Kelola proyek aktif dan arsip tugasmu.
           </p>
         </div>
@@ -102,11 +102,11 @@ export default function ProjectsPage() {
           {[1, 2, 3].map((item) => (
             <div
               key={item}
-              className="h-36 rounded-2xl border border-indigo-400/20 bg-[#1b0e52] p-5 animate-pulse space-y-3"
+              className="h-36 rounded-3xl border border-[#2f2380] bg-[#1a1150] p-5 animate-pulse space-y-3"
             >
-              <div className="h-4 w-1/2 rounded bg-[#241468]" />
-              <div className="h-3 w-full rounded bg-[#241468]" />
-              <div className="h-3 w-2/3 rounded bg-[#241468]" />
+              <div className="h-4 w-1/2 rounded bg-[#2a1f8f]" />
+              <div className="h-3 w-full rounded bg-[#2a1f8f]" />
+              <div className="h-3 w-2/3 rounded bg-[#2a1f8f]" />
             </div>
           ))}
         </div>

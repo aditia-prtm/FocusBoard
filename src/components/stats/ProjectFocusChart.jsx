@@ -20,10 +20,10 @@ export default function ProjectFocusChart({ data = [] }) {
   }))
 
   return (
-    <div className="rounded-2xl border border-indigo-400/20 bg-[#1b0e52] p-5 shadow-md space-y-4">
+    <div className="rounded-3xl border border-[#2f2380] bg-[#1a1150] p-5 sm:p-6 space-y-4">
       <div>
-        <h2 className="text-lg font-semibold text-white">Fokus per Proyek</h2>
-        <p className="text-xs text-indigo-200/75">
+        <h2 className="text-lg font-extrabold text-white">Fokus per Proyek</h2>
+        <p className="text-xs text-[#c9c2f5]">
           Distribusi waktu fokus 7 hari terakhir
         </p>
       </div>

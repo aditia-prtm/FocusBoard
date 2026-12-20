@@ -28,10 +28,10 @@ export default function FocusChart({ data = [] }) {
   }))
 
   return (
-    <div className="rounded-2xl border border-indigo-400/20 bg-[#1b0e52] p-5 shadow-md space-y-4">
+    <div className="rounded-3xl border border-[#2f2380] bg-[#1a1150] p-5 sm:p-6 space-y-4">
       <div>
-        <h2 className="text-lg font-semibold text-white">Waktu Fokus 7 Hari Terakhir</h2>
-        <p className="text-xs text-indigo-200/75">
+        <h2 className="text-lg font-extrabold text-white">Waktu Fokus 7 Hari Terakhir</h2>
+        <p className="text-xs text-[#c9c2f5]">
           Total menit fokus per hari (WIB)
         </p>
       </div>
