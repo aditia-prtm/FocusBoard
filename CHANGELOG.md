@@ -2,6 +2,17 @@
 
 Semua perubahan penting pada proyek FocusBoard dicatat di file ini.
 
+## [2026-12-20] - Redesain Auth, Dashboard, & Halaman Profil
+### Added
+- Halaman baru `ProfilePage.jsx` (`/profile`), `src/api/profile.js`, dan `src/hooks/useProfile.js` untuk mengelola informasi profil pengguna (nama tampilan, peran/jurusan, bio, target fokus harian, warna avatar) dan ringkasan keamanan akun.
+- Migrasi SQL `supabase/migrations/20261220102500_create_profiles_table.sql` untuk tabel `public.profiles` beserta trigger `updated_at`, RLS owner-only, dan `GRANT` ke role `authenticated`.
+- Komponen `AuthLayout.jsx` untuk halaman Login dan Register yang terpusat dan selaras dengan tema landing page.
+
+### Changed
+- Redesain `DashboardPage.jsx`, `StatCard.jsx`, `Sidebar.jsx`, `AppLayout.jsx`, `MobileBottomNav.jsx`, dan `FocusBar.jsx` mengikuti referensi `DASHBOARD REFERENCE` (desktop & mobile), lengkap dengan daftar proyek aktif di sidebar, widget timer sidebar, dan tombol Play langsung di kartu tugas Doing.
+- Menyelaraskan tampilan `ProjectsPage.jsx`, `ProjectCard.jsx`, `KanbanColumn.jsx`, `TaskCard.jsx`, `StatsPage.jsx`, `FocusChart.jsx`, `ProjectFocusChart.jsx`, dan `SettingsPage.jsx` ke palet `#0d0824` / `#120a35` / `#1a1150`.
+- Mengganti font utama menjadi `Plus Jakarta Sans`, menghapus seluruh `font-mono`, memperbarui favicon/brand logo dari `public/`, menambahkan toggle lihat/sembunyikan kata sandi di `Input.jsx`, serta meningkatkan guard sesi & pesan error di `AuthContext.jsx`, `supabaseClient.js`, `useTasks.js`, dan `useStats.js`.
+
 ## [2026-12-19] - Pembaruan Landing Page Interaktif
 ### Added
 - Memasang `framer-motion` (dicatat di `docs/ARCHITECTURE.md` bagian Catatan keputusan).
