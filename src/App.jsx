@@ -1,8 +1,9 @@
 import { Navigate, Outlet, Route, Routes } from 'react-router-dom'
+import { MotionConfig } from 'framer-motion'
 import { useAuth } from './contexts/AuthContext.jsx'
 import AppLayout from './components/layout/AppLayout.jsx'
 import ProtectedRoute from './components/layout/ProtectedRoute.jsx'
-import Spinner from './components/ui/Spinner.jsx'
+import LoadingScreen from './components/ui/LoadingScreen.jsx'
 import LandingPage from './pages/LandingPage.jsx'
 import LoginPage from './pages/LoginPage.jsx'
 import RegisterPage from './pages/RegisterPage.jsx'
@@ -17,7 +18,7 @@ function RootRoute() {
   const { user, loading } = useAuth()
 
   if (loading) {
-    return <Spinner fullScreen />
+    return null
   }
 
   return user ? <AppLayout /> : <LandingPage />
@@ -27,36 +28,42 @@ function PublicOnlyRoute() {
   const { user, loading } = useAuth()
 
   if (loading) {
-    return <Spinner fullScreen />
+    return null
   }
 
   return user ? <Navigate to="/" replace /> : <Outlet />
 }
 
 export default function App() {
+  const { loading } = useAuth()
+
   return (
-    <Routes>
-      <Route path="/" element={<RootRoute />}>
-        <Route index element={<DashboardPage />} />
-      </Route>
+    <MotionConfig reducedMotion="user">
+      <LoadingScreen isVisible={loading} />
 
-      <Route element={<PublicOnlyRoute />}>
-        <Route path="/login" element={<LoginPage />} />
-        <Route path="/register" element={<RegisterPage />} />
-      </Route>
-
-      <Route element={<ProtectedRoute />}>
-        <Route element={<AppLayout />}>
-          <Route path="/dashboard" element={<DashboardPage />} />
-          <Route path="/projects" element={<ProjectsPage />} />
-          <Route path="/projects/:projectId" element={<ProjectBoardPage />} />
-          <Route path="/stats" element={<StatsPage />} />
-          <Route path="/settings" element={<Navigate to="/profile" replace />} />
-          <Route path="/profile" element={<ProfilePage />} />
+      <Routes>
+        <Route path="/" element={<RootRoute />}>
+          <Route index element={<DashboardPage />} />
         </Route>
-      </Route>
 
-      <Route path="*" element={<NotFoundPage />} />
-    </Routes>
+        <Route element={<PublicOnlyRoute />}>
+          <Route path="/login" element={<LoginPage />} />
+          <Route path="/register" element={<RegisterPage />} />
+        </Route>
+
+        <Route element={<ProtectedRoute />}>
+          <Route element={<AppLayout />}>
+            <Route path="/dashboard" element={<DashboardPage />} />
+            <Route path="/projects" element={<ProjectsPage />} />
+            <Route path="/projects/:projectId" element={<ProjectBoardPage />} />
+            <Route path="/stats" element={<StatsPage />} />
+            <Route path="/settings" element={<Navigate to="/profile" replace />} />
+            <Route path="/profile" element={<ProfilePage />} />
+          </Route>
+        </Route>
+
+        <Route path="*" element={<NotFoundPage />} />
+      </Routes>
+    </MotionConfig>
   )
 }
