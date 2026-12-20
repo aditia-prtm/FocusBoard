@@ -107,15 +107,15 @@ export default function LandingPage() {
             </div>
           </div>
 
-          {/* Drawer Navigasi Mobile */}
+          {/* Drawer Navigasi Mobile (overlay tanpa menggeser konten di bawahnya) */}
           <AnimatePresence>
             {mobileMenuOpen && (
               <motion.div
-                initial={{ height: 0, opacity: 0 }}
-                animate={{ height: 'auto', opacity: 1 }}
-                exit={{ height: 0, opacity: 0 }}
-                transition={{ duration: 0.22 }}
-                className="md:hidden overflow-hidden border-t border-white/10 bg-[#120A45]"
+                initial={{ opacity: 0, y: -8 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -8 }}
+                transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+                className="md:hidden absolute top-full inset-x-0 z-50 border-b border-white/15 bg-[#120A45]/95 backdrop-blur-md shadow-2xl"
               >
                 <div className="px-4 py-4 space-y-2">
                   {NAV_LINKS.map((item) => (

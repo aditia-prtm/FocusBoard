@@ -1,7 +1,6 @@
-import { Coffee, Square, Timer } from 'lucide-react'
+import { Square } from 'lucide-react'
 import { useFocusTimer } from '../../contexts/FocusTimerContext.jsx'
 import { formatMMSS } from '../../utils/dates.js'
-import Button from '../ui/Button.jsx'
 
 export default function FocusBar() {
   const { timer, remainingSec, isRunning, stopTimer } = useFocusTimer()
@@ -14,40 +13,34 @@ export default function FocusBar() {
     <div
       role="region"
       aria-label="Timer fokus aktif"
-      className={`fixed bottom-16 inset-x-0 z-30 lg:static border-t lg:border-t-0 lg:border-b px-4 py-2.5 text-white transition-colors ${
+      className={`lg:hidden fixed bottom-[88px] inset-x-3 z-30 h-[60px] rounded-[18px] border px-4 pr-2 flex items-center gap-3 shadow-xl ${
         isBreak
-          ? 'bg-emerald-700 border-emerald-500/40'
-          : 'bg-[#271575] border-indigo-400/25'
+          ? 'bg-emerald-800 border-emerald-500/50'
+          : 'bg-[#2a1f8f] border-[#4a3bd0]'
       }`}
     >
-      <div className="max-w-6xl mx-auto flex items-center justify-between gap-3">
-        <div className="flex items-center gap-2.5 min-w-0">
-          {isBreak ? (
-            <Coffee className="h-4 w-4 shrink-0 text-emerald-200" aria-hidden="true" />
-          ) : (
-            <Timer className="h-4 w-4 shrink-0 text-[#f5c542]" aria-hidden="true" />
-          )}
-          <span className="rounded-full bg-white/15 px-2.5 py-0.5 text-xs font-semibold shrink-0">
-            {isBreak ? 'Istirahat' : 'Fokus'}
-          </span>
-          <p className="text-sm font-medium truncate">{timer.taskTitle}</p>
+      <span
+        className={`w-2 h-2 rounded-full shrink-0 ${
+          isBreak ? 'bg-emerald-300' : 'bg-[#3fe0c5]'
+        }`}
+      />
+      <div className="flex-1 min-w-0">
+        <div className="text-xs text-[#d6d0fa] truncate">
+          {isBreak ? 'Istirahat' : 'Sedang fokus'} · {timer.taskTitle}
         </div>
-
-        <div className="flex items-center gap-3 shrink-0">
-          <span className="text-base font-bold tabular-nums text-[#f5c542]">
-            {formatMMSS(remainingSec)}
-          </span>
-          <Button
-            type="button"
-            size="sm"
-            variant="secondary"
-            onClick={stopTimer}
-          >
-            <Square className="h-3.5 w-3.5" aria-hidden="true" />
-            <span>Berhenti</span>
-          </Button>
+        <div className="text-xl leading-tight font-extrabold tracking-tight tabular-nums text-white">
+          {formatMMSS(remainingSec)}
         </div>
       </div>
+
+      <button
+        type="button"
+        onClick={stopTimer}
+        aria-label="Hentikan timer"
+        className="w-11 h-11 rounded-full bg-[#f5c542] hover:bg-[#ffd45f] text-[#1a1040] grid place-items-center shrink-0 shadow-[0_2px_0_#c99a1c] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+      >
+        <Square className="h-4 w-4 fill-current" aria-hidden="true" />
+      </button>
     </div>
   )
 }

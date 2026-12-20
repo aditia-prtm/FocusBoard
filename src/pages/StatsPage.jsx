@@ -71,8 +71,8 @@ export default function StatsPage() {
       className="space-y-6"
     >
       <div>
-        <h1 className="text-2xl font-bold text-white">Statistik</h1>
-        <p className="text-sm text-indigo-200/80">
+        <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">Statistik</h1>
+        <p className="text-sm text-[#c9c2f5] mt-1">
           Pantau waktu fokus dan penyelesaian tugas dalam 7 hari terakhir.
         </p>
       </div>
@@ -83,13 +83,13 @@ export default function StatsPage() {
             {[1, 2, 3].map((item) => (
               <div
                 key={item}
-                className="h-24 rounded-2xl border border-indigo-400/20 bg-[#1b0e52] animate-pulse"
+                className="h-24 rounded-[20px] border border-[#2f2380] bg-[#1a1150] animate-pulse"
               />
             ))}
           </div>
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-            <div className="h-80 rounded-2xl border border-indigo-400/20 bg-[#1b0e52] animate-pulse" />
-            <div className="h-80 rounded-2xl border border-indigo-400/20 bg-[#1b0e52] animate-pulse" />
+            <div className="h-80 rounded-3xl border border-[#2f2380] bg-[#1a1150] animate-pulse" />
+            <div className="h-80 rounded-3xl border border-[#2f2380] bg-[#1a1150] animate-pulse" />
           </div>
         </div>
       ) : isError ? (
@@ -113,7 +113,8 @@ export default function StatsPage() {
         <>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             <StatCard
-              value={`${totalMinutes7d} mnt`}
+              value={totalMinutes7d}
+              unit="mnt"
               label="Total fokus (7 hari)"
               icon={Timer}
               accent="indigo"
@@ -125,10 +126,12 @@ export default function StatsPage() {
               accent="emerald"
             />
             <StatCard
-              value={`${streak} hari`}
+              value={streak}
+              unit="hari"
               label="Streak saat ini"
               icon={Flame}
               accent="amber"
+              streakDots={streak}
             />
           </div>
 

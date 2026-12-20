@@ -79,6 +79,17 @@ Semua tabel punya `user_id` → `auth.users(id)` dengan `on delete cascade`.
 | break_minutes | integer | 1–60, default 5 |
 | updated_at | timestamptz | |
 
+### profiles
+| Kolom | Tipe | Keterangan |
+|-------|------|------------|
+| user_id | uuid PK | satu baris per pengguna (pakai upsert) |
+| full_name | text | opsional, maks. 100 karakter |
+| role_title | text | opsional, maks. 80 karakter |
+| bio | text | opsional, maks. 300 karakter |
+| daily_goal_minutes | integer | 15–720, default 120 |
+| avatar_color | text | kode hex, default `#6c5ce7` |
+| created_at, updated_at | timestamptz | |
+
 ## 4. Trigger
 
 | Trigger | Tabel | Fungsi |
@@ -134,6 +145,7 @@ Karena hanya menambah kolom pada tabel yang sudah punya RLS, tidak perlu policy 
 |---------|------|-----------|-------------------|
 | (Phase 0) | `schema.sql` | Skema dasar: 5 tabel, trigger, RLS, 4 fungsi statistik | [x] |
 | 2026-12-16 | `20261216155200_grant_authenticated_tables.sql` | Memberikan GRANT akses tabel & fungsi RPC ke role `authenticated` | [x] |
+| 2026-12-20 | `20261220102500_create_profiles_table.sql` | Membuat tabel `public.profiles` beserta RLS & GRANT untuk halaman Profil | [x] |
 
 > Agent: tambahkan baris baru di sini setiap membuat migrasi. Pengguna: centang kolom terakhir setelah menjalankan SQL-nya.
 

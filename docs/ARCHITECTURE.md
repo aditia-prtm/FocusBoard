@@ -118,6 +118,7 @@ Skema lengkap ada di `supabase/schema.sql`. Ringkasan:
 | `subtasks` | id, user_id, task_id, title, is_done, position | task_id → tasks (cascade) |
 | `focus_sessions` | id, user_id, task_id, duration_minutes, started_at | task_id → tasks (cascade) |
 | `user_settings` | user_id, focus_minutes, break_minutes | user_id → auth.users |
+| `profiles` | user_id, full_name, role_title, bio, daily_goal_minutes, avatar_color | user_id → auth.users |
 
 Konvensi:
 - Kolom database memakai **snake_case**. Di JavaScript, objek dari Supabase dipakai apa adanya (snake_case) agar tidak perlu mapping.
@@ -295,3 +296,4 @@ Di `src/index.css`:
 | 2026-12-16 | Menggunakan `VITE_SUPABASE_PUBLISHABLE_KEY` di `.env` dan `.env.example` (dengan fallback `VITE_SUPABASE_ANON_KEY` di `supabaseClient.js`) | Proyek Supabase pengguna memakai format Publishable Key (`sb_publishable_...`) |
 | 2026-12-19 | Menambahkan `framer-motion` di `package.json` | Permintaan pengguna untuk animasi interaktif, transisi halaman, dan efek parallax di Landing Page |
 | 2026-12-19 | Menghapus toggle light/dark mode (`ThemeContext.jsx`) dan menyatukan seluruh aplikasi ke palet Deep Indigo Twilight | Permintaan pengguna agar seluruh aplikasi menggunakan satu tema default selaras dengan hero landing page |
+| 2026-12-20 | Menambahkan tabel `public.profiles` dan halaman `ProfilePage.jsx` (`/profile`) | Permintaan pengguna untuk halaman profil (informasi user, target fokus harian, warna avatar, dan ringkasan pengaturan) |

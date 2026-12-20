@@ -1,11 +1,12 @@
 import { useState } from 'react'
-import { Link, useNavigate } from 'react-router-dom'
-import { MotionConfig, motion } from 'framer-motion'
+import { useNavigate } from 'react-router-dom'
+import { AlertCircle, Lock, Mail } from 'lucide-react'
 import toast from 'react-hot-toast'
 import { useAuth } from '../contexts/AuthContext.jsx'
 import { formatAuthError, validateAuthFields } from '../utils/auth.js'
-import Button from '../components/ui/Button.jsx'
+import AuthLayout from '../components/auth/AuthLayout.jsx'
 import Input from '../components/ui/Input.jsx'
+import Spinner from '../components/ui/Spinner.jsx'
 
 export default function LoginPage() {
   const { signIn } = useAuth()
@@ -18,6 +19,7 @@ export default function LoginPage() {
 
   async function handleSubmit(e) {
     e.preventDefault()
+    if (submitting) return
     setFormError('')
 
     const fieldErrors = validateAuthFields(email, password)
@@ -39,84 +41,68 @@ export default function LoginPage() {
   }
 
   return (
-    <MotionConfig reducedMotion="user">
-      <div className="min-h-screen flex flex-col items-center justify-center bg-gradient-to-b from-[#110738] via-[#190d4a] to-[#0f072e] text-white p-4">
-        <motion.div
-          initial={{ opacity: 0, y: 18 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-          className="w-full max-w-sm space-y-6"
-        >
-          <div className="text-center space-y-2">
-            <Link
-              to="/"
-              aria-label="FocusBoard Beranda"
-              className="inline-flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300 rounded-lg p-1"
-            >
-              <img
-                src="/logo-horizontal-dark.png"
-                alt="FocusBoard"
-                width={189}
-                height={36}
-                className="h-9 w-auto object-contain"
-              />
-            </Link>
-            <h1 className="text-2xl font-bold text-white">Masuk ke akunmu</h1>
-            <p className="text-sm text-indigo-200/80">
-              Lanjutkan mengelola proyek dan sesi fokusmu.
-            </p>
-          </div>
+    <AuthLayout
+      eyebrow="Selamat datang kembali"
+      titlePrefix="Masuk ke"
+      titleAccent="akunmu"
+      subtitle="Lanjutkan mengelola proyek dan sesi fokusmu."
+      footerText="Belum punya akun?"
+      footerLinkText="Daftar sekarang"
+      footerLinkTo="/register"
+    >
+      <form onSubmit={handleSubmit} noValidate>
+        <div className="space-y-5">
+          <Input
+            label="Email"
+            type="email"
+            icon={Mail}
+            inputMode="email"
+            autoComplete="email"
+            placeholder="nama@email.com"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            error={errors.email}
+            aria-invalid={Boolean(errors.email || formError)}
+          />
 
-          <form
-            onSubmit={handleSubmit}
-            noValidate
-            className="rounded-2xl border border-indigo-400/20 bg-[#1b0e52] p-6 shadow-xl space-y-4"
+          <Input
+            label="Kata Sandi"
+            type="password"
+            icon={Lock}
+            autoComplete="current-password"
+            placeholder="Masukkan kata sandi"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            error={errors.password}
+            aria-invalid={Boolean(errors.password || formError)}
+          />
+        </div>
+
+        {formError && (
+          <div
+            role="alert"
+            className="mt-5 flex items-start gap-2.5 rounded-xl border border-[#8a2c4f] bg-[#5c1d3a]/50 px-3.5 py-3 text-sm text-[#ffb3c0]"
           >
-            {formError && (
-              <div
-                role="alert"
-                className="rounded-xl border border-red-400/40 bg-red-950/60 px-3 py-2 text-xs text-red-200"
-              >
-                {formError}
-              </div>
-            )}
+            <AlertCircle className="h-[18px] w-[18px] shrink-0 mt-0.5" aria-hidden="true" />
+            <span>{formError}</span>
+          </div>
+        )}
 
-            <Input
-              label="Email"
-              type="email"
-              autoComplete="email"
-              placeholder="nama@email.com"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              error={errors.email}
-            />
-
-            <Input
-              label="Kata Sandi"
-              type="password"
-              autoComplete="current-password"
-              placeholder="Minimal 6 karakter"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              error={errors.password}
-            />
-
-            <Button type="submit" loading={submitting} className="w-full">
-              Masuk
-            </Button>
-          </form>
-
-          <p className="text-center text-sm text-indigo-200/80">
-            Belum punya akun?{' '}
-            <Link
-              to="/register"
-              className="font-semibold text-[#f5c542] hover:text-[#f7cf5e]"
-            >
-              Daftar sekarang
-            </Link>
-          </p>
-        </motion.div>
-      </div>
-    </MotionConfig>
+        <button
+          type="submit"
+          disabled={submitting}
+          className="mt-6 w-full h-12 rounded-xl bg-[#f5c542] hover:bg-[#ffd45f] active:translate-y-0.5 text-[#1a1040] text-base font-bold shadow-[0_4px_0_#c99a1e] active:shadow-[0_2px_0_#c99a1e] transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-70 disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#1a1060]"
+        >
+          {submitting ? (
+            <>
+              <Spinner size="sm" />
+              <span>Memproses…</span>
+            </>
+          ) : (
+            'Masuk'
+          )}
+        </button>
+      </form>
+    </AuthLayout>
   )
 }
