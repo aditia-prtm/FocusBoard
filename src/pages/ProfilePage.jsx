@@ -1,12 +1,16 @@
 import { useState } from 'react'
-import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
-import { Check, LogOut, Mail, Settings, ShieldCheck, Timer, User } from 'lucide-react'
+import { Check, LogOut, Mail, ShieldCheck, Timer, User } from 'lucide-react'
 import toast from 'react-hot-toast'
 import { useAuth } from '../contexts/AuthContext.jsx'
 import { useProfile, useUpdateProfile } from '../hooks/useProfile.js'
-import { useSettings } from '../hooks/useSettings.js'
-import { PROJECT_COLORS, TIMEZONE } from '../utils/constants.js'
+import { useSettings, useUpdateSettings } from '../hooks/useSettings.js'
+import {
+  DEFAULT_BREAK_MIN,
+  DEFAULT_FOCUS_MIN,
+  PROJECT_COLORS,
+  TIMEZONE,
+} from '../utils/constants.js'
 import Button from '../components/ui/Button.jsx'
 import Input from '../components/ui/Input.jsx'
 import Spinner from '../components/ui/Spinner.jsx'
@@ -123,7 +127,9 @@ function ProfileForm({ profile, onSave, saving }) {
                   aria-pressed={selected}
                   style={{ backgroundColor: preset }}
                   className={`h-8 w-8 rounded-full flex items-center justify-center text-white cursor-pointer transition-transform focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f5c542] ${
-                    selected ? 'scale-110 ring-2 ring-white ring-offset-2 ring-offset-[#1a1150]' : 'hover:scale-105'
+                    selected
+                      ? 'scale-110 ring-2 ring-white ring-offset-2 ring-offset-[#1a1150]'
+                      : 'hover:scale-105'
                   }`}
                 >
                   {selected && <Check className="h-4 w-4" aria-hidden="true" />}
@@ -143,11 +149,82 @@ function ProfileForm({ profile, onSave, saving }) {
   )
 }
 
+function TimerSettingsForm({ settings, onSave, saving }) {
+  const [focusMinutes, setFocusMinutes] = useState(
+    String(settings?.focus_minutes ?? DEFAULT_FOCUS_MIN)
+  )
+  const [breakMinutes, setBreakMinutes] = useState(
+    String(settings?.break_minutes ?? DEFAULT_BREAK_MIN)
+  )
+  const [errors, setErrors] = useState({})
+
+  async function handleSubmit(e) {
+    e.preventDefault()
+    const focusVal = Number(focusMinutes)
+    const breakVal = Number(breakMinutes)
+    const nextErrors = {}
+
+    if (!Number.isInteger(focusVal) || focusVal < 1 || focusVal > 180) {
+      nextErrors.focus = 'Durasi fokus harus antara 1 sampai 180 menit.'
+    }
+    if (!Number.isInteger(breakVal) || breakVal < 1 || breakVal > 60) {
+      nextErrors.break = 'Durasi istirahat harus antara 1 sampai 60 menit.'
+    }
+
+    setErrors(nextErrors)
+    if (Object.keys(nextErrors).length > 0) return
+
+    await onSave({
+      focus_minutes: focusVal,
+      break_minutes: breakVal,
+    })
+  }
+
+  return (
+    <form onSubmit={handleSubmit} noValidate className="space-y-4">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <Input
+          label="Durasi Fokus (menit)"
+          type="number"
+          min={1}
+          max={180}
+          value={focusMinutes}
+          onChange={(e) => setFocusMinutes(e.target.value)}
+          error={errors.focus}
+        />
+
+        <Input
+          label="Durasi Istirahat (menit)"
+          type="number"
+          min={1}
+          max={60}
+          value={breakMinutes}
+          onChange={(e) => setBreakMinutes(e.target.value)}
+          error={errors.break}
+        />
+      </div>
+
+      <div className="pt-1">
+        <Button type="submit" size="sm" loading={saving}>
+          Simpan Durasi Timer
+        </Button>
+      </div>
+    </form>
+  )
+}
+
 export default function ProfilePage() {
   const { user, signOut } = useAuth()
   const { data: profile, isLoading, isError, error, refetch } = useProfile()
-  const { data: settings } = useSettings()
+  const {
+    data: settings,
+    isLoading: settingsLoading,
+    isError: settingsError,
+    error: settingsErrorObj,
+    refetch: refetchSettings,
+  } = useSettings()
   const updateProfileMutation = useUpdateProfile()
+  const updateSettingsMutation = useUpdateSettings()
   const [loggingOut, setLoggingOut] = useState(false)
 
   const displayName =
@@ -180,7 +257,7 @@ export default function ProfilePage() {
       <div>
         <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">Profil</h1>
         <p className="text-sm text-[#c9c2f5] mt-1">
-          Kelola informasi akun, target fokus harian, dan preferensi penggunamu.
+          Kelola informasi akun, target fokus harian, dan durasi timer Pomodoro.
         </p>
       </div>
 
@@ -250,45 +327,59 @@ export default function ProfilePage() {
         )}
       </section>
 
-      {/* Ringkasan Pengaturan Timer & Keamanan Akun */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        <section className="rounded-3xl border border-[#2f2380] bg-[#1a1150] p-5 space-y-3">
-          <div className="flex items-center gap-2 text-[#f5c542] text-sm font-bold">
-            <Timer className="h-4 w-4" aria-hidden="true" />
-            <span>Pengaturan Timer</span>
-          </div>
-          <p className="text-sm text-[#c9c2f5]">
-            Fokus <b className="text-white">{settings?.focus_minutes ?? 25} menit</b> · Istirahat{' '}
-            <b className="text-white">{settings?.break_minutes ?? 5} menit</b>
-          </p>
-          <Link
-            to="/settings"
-            className="inline-flex items-center gap-1.5 text-sm font-bold text-[#f5c542] hover:text-[#ffd45f]"
-          >
-            <Settings className="h-4 w-4" aria-hidden="true" />
-            <span>Ubah durasi di Pengaturan</span>
-          </Link>
-        </section>
+      {/* Pengaturan Durasi Timer Pomodoro */}
+      <section className="rounded-3xl border border-[#2f2380] bg-[#1a1150] p-5 sm:p-6 space-y-4">
+        <div className="flex items-center gap-2 text-[#f5c542] text-sm font-bold">
+          <Timer className="h-4 w-4" aria-hidden="true" />
+          <h2 className="text-lg font-extrabold text-white">Durasi Timer Fokus (Pomodoro)</h2>
+        </div>
 
-        <section className="rounded-3xl border border-[#2f2380] bg-[#1a1150] p-5 space-y-3">
+        {settingsLoading ? (
+          <div className="py-3 flex items-center gap-2 text-sm text-[#c9c2f5]">
+            <Spinner size="sm" />
+            <span>Memuat pengaturan timer...</span>
+          </div>
+        ) : settingsError ? (
+          <div className="space-y-3">
+            <p className="text-sm text-[#ff8fab]">
+              Gagal memuat pengaturan: {settingsErrorObj?.message || 'Terjadi kesalahan.'}
+            </p>
+            <Button variant="secondary" size="sm" onClick={() => refetchSettings()}>
+              Coba lagi
+            </Button>
+          </div>
+        ) : (
+          <TimerSettingsForm
+            key={settings?.updated_at || 'default'}
+            settings={settings}
+            onSave={(values) => updateSettingsMutation.mutateAsync(values)}
+            saving={updateSettingsMutation.isPending}
+          />
+        )}
+      </section>
+
+      {/* Keamanan Akun */}
+      <section className="rounded-3xl border border-[#2f2380] bg-[#1a1150] p-5 sm:p-6 flex flex-wrap items-center justify-between gap-4">
+        <div className="space-y-1">
           <div className="flex items-center gap-2 text-[#3fe0c5] text-sm font-bold">
             <ShieldCheck className="h-4 w-4" aria-hidden="true" />
             <span>Sesi &amp; Keamanan</span>
           </div>
-          <p className="text-xs text-[#c9c2f5] leading-relaxed">
+          <p className="text-xs text-[#c9c2f5]">
             Data proyek, tugas, dan sesi fokusmu dilindungi Row Level Security per akun.
           </p>
-          <Button
-            variant="secondary"
-            size="sm"
-            loading={loggingOut}
-            onClick={handleSignOut}
-          >
-            <LogOut className="h-4 w-4" aria-hidden="true" />
-            Keluar dari Akun
-          </Button>
-        </section>
-      </div>
+        </div>
+
+        <Button
+          variant="secondary"
+          size="sm"
+          loading={loggingOut}
+          onClick={handleSignOut}
+        >
+          <LogOut className="h-4 w-4" aria-hidden="true" />
+          Keluar dari Akun
+        </Button>
+      </section>
     </motion.div>
   )
 }

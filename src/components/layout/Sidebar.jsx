@@ -8,7 +8,6 @@ import {
   LayoutDashboard,
   LogOut,
   Plus,
-  Settings,
   Square,
 } from 'lucide-react'
 import toast from 'react-hot-toast'
@@ -207,26 +206,8 @@ export default function Sidebar() {
           </div>
         )}
 
-        {/* Pengaturan + Profil User + Keluar */}
+        {/* Profil User + Keluar */}
         <div className="flex flex-col gap-3 w-full">
-          <NavLink
-            to="/settings"
-            title={collapsed ? 'Pengaturan' : undefined}
-            aria-label={collapsed ? 'Pengaturan' : undefined}
-            className={({ isActive }) =>
-              `flex items-center gap-3 h-11 rounded-xl font-semibold text-[15px] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f5c542] ${
-                collapsed ? 'justify-center px-0 w-11 mx-auto' : 'px-3'
-              } ${
-                isActive
-                  ? 'bg-[#f5c542] text-[#1a1040] font-bold shadow-[0_3px_0_#c99a1c]'
-                  : 'text-[#c9c2f5] hover:bg-[#221783] hover:text-white'
-              }`
-            }
-          >
-            <Settings className="h-5 w-5 shrink-0" aria-hidden="true" />
-            {!collapsed && <span>Pengaturan</span>}
-          </NavLink>
-
           <div
             className={`flex items-center gap-2.5 pt-3 border-t border-[#2a1f6e] ${
               collapsed ? 'flex-col' : ''
