@@ -1,5 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import toast from 'react-hot-toast'
+import { useAuth } from '../contexts/AuthContext.jsx'
 import {
   createTask,
   deleteTask,
@@ -9,9 +10,12 @@ import {
 } from '../api/tasks.js'
 
 export function useDashboardTasks() {
+  const { user, loading } = useAuth()
+
   return useQuery({
-    queryKey: ['tasks', 'dashboard'],
+    queryKey: ['tasks', 'dashboard', user?.id],
     queryFn: listDashboardTasks,
+    enabled: !loading && Boolean(user),
   })
 }
 

@@ -25,10 +25,21 @@ export default function DashboardPage() {
     data: tasks = [],
     isLoading: tasksLoading,
     isError: tasksError,
+    error: tasksErrorObj,
     refetch: refetchTasks,
   } = useDashboardTasks()
-  const { data: dailyFocus = [], isLoading: focusLoading } = useDailyFocus(1)
-  const { data: streak = 0, isLoading: streakLoading } = useStreak()
+  const {
+    data: dailyFocus = [],
+    isLoading: focusLoading,
+    isError: focusError,
+    refetch: refetchFocus,
+  } = useDailyFocus(1)
+  const {
+    data: streak = 0,
+    isLoading: streakLoading,
+    isError: streakError,
+    refetch: refetchStreak,
+  } = useStreak()
 
   const displayName =
     user?.user_metadata?.full_name ||
@@ -78,6 +89,22 @@ export default function DashboardPage() {
               className="h-24 rounded-2xl border border-indigo-400/20 bg-[#1b0e52] animate-pulse"
             />
           ))}
+        </div>
+      ) : focusError || streakError ? (
+        <div className="rounded-2xl border border-red-400/30 bg-red-950/50 p-5 flex flex-wrap items-center justify-between gap-3">
+          <p className="text-sm text-red-200">
+            Gagal memuat ringkasan statistik hari ini.
+          </p>
+          <Button
+            variant="secondary"
+            size="sm"
+            onClick={() => {
+              refetchFocus()
+              refetchStreak()
+            }}
+          >
+            Coba lagi
+          </Button>
         </div>
       ) : (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -137,7 +164,7 @@ export default function DashboardPage() {
         ) : tasksError ? (
           <div className="py-4 text-center space-y-2">
             <p className="text-sm text-red-300">
-              Gagal memuat daftar tugas.
+              Gagal memuat daftar tugas: {tasksErrorObj?.message || 'Periksa koneksi atau konfigurasi Supabase.'}
             </p>
             <Button variant="secondary" size="sm" onClick={() => refetchTasks()}>
               Coba lagi
@@ -149,7 +176,23 @@ export default function DashboardPage() {
             title="Belum ada tugas berstatus Doing"
             description="Pindahkan tugas ke kolom Doing di papan Kanban proyekmu untuk menampilkannya di sini."
           />
-        ) : (
+        ) : focusError || streakError ? (
+        <div className="rounded-2xl border border-red-400/30 bg-red-950/50 p-5 flex flex-wrap items-center justify-between gap-3">
+          <p className="text-sm text-red-200">
+            Gagal memuat ringkasan statistik hari ini.
+          </p>
+          <Button
+            variant="secondary"
+            size="sm"
+            onClick={() => {
+              refetchFocus()
+              refetchStreak()
+            }}
+          >
+            Coba lagi
+          </Button>
+        </div>
+      ) : (
           <ul className="divide-y divide-indigo-400/15">
             {doingTasks.map((task) => (
               <li key={task.id}>
