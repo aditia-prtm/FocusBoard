@@ -33,7 +33,13 @@ export default function FaqSection() {
   const [openId, setOpenId] = useState(FAQ_ITEMS[0].id)
 
   return (
-    <section id="faq" className="py-16 sm:py-24 bg-[#0f072e] text-white">
+    <section
+      id="faq"
+      style={{
+        background: 'linear-gradient(180deg, #191059 0%, #120A44 100%)',
+      }}
+      className="py-16 sm:py-24 text-white"
+    >
       <div className="max-w-3xl mx-auto px-4 sm:px-6">
         <motion.div
           initial={{ opacity: 0, y: 16 }}
@@ -42,15 +48,15 @@ export default function FaqSection() {
           transition={{ duration: 0.45 }}
           className="mb-10"
         >
-          <h2 className="text-2xl sm:text-4xl font-bold tracking-tight text-white">
+          <h2 className="text-2xl sm:text-4xl font-extrabold tracking-tight text-white">
             Pertanyaan yang sering muncul
           </h2>
-          <p className="mt-2 text-base text-indigo-100/80">
+          <p className="mt-2 text-base text-[#D2CDF7]">
             Detail cara kerja timer, status tugas, dan keamanan data di FocusBoard.
           </p>
         </motion.div>
 
-        <div className="divide-y divide-indigo-400/20 border-y border-indigo-400/20">
+        <div className="divide-y divide-white/15 border-y border-white/15">
           {FAQ_ITEMS.map((item) => {
             const isOpen = openId === item.id
             const panelId = `faq-panel-${item.id}`
@@ -63,11 +69,11 @@ export default function FaqSection() {
                   onClick={() => setOpenId(isOpen ? null : item.id)}
                   className="w-full py-5 flex items-center justify-between gap-4 text-left cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300 rounded-lg"
                 >
-                  <span className="text-base font-semibold text-white">{item.question}</span>
+                  <span className="text-base font-bold text-white">{item.question}</span>
                   <motion.span
                     animate={{ rotate: isOpen ? 180 : 0 }}
                     transition={{ duration: 0.2 }}
-                    className="shrink-0 text-indigo-200"
+                    className="shrink-0 text-[#F6C945]"
                   >
                     <ChevronDown className="h-5 w-5" aria-hidden="true" />
                   </motion.span>
@@ -83,7 +89,7 @@ export default function FaqSection() {
                       transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
                       className="overflow-hidden"
                     >
-                      <p className="pb-5 text-sm sm:text-base text-indigo-100/85 leading-relaxed">
+                      <p className="pb-5 text-sm sm:text-base text-[#D2CDF7] leading-relaxed">
                         {item.answer}
                       </p>
                     </motion.div>

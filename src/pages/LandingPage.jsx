@@ -1,19 +1,28 @@
-import { useEffect, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { AnimatePresence, MotionConfig, motion } from 'framer-motion'
-import { CheckSquare, Flame, Kanban, Menu, Timer, X } from 'lucide-react'
+import { Flame, Kanban, Menu, Timer, X } from 'lucide-react'
 import HeroScene from '../components/landing/HeroScene.jsx'
 import WorkflowShowcase from '../components/landing/WorkflowShowcase.jsx'
 import FaqSection from '../components/landing/FaqSection.jsx'
 
 const NAV_LINKS = [
-  { href: '#cara-kerja', label: 'Cara Kerja' },
-  { href: '#fitur', label: 'Fitur' },
-  { href: '#faq', label: 'Pertanyaan' },
+  { id: 'cara-kerja', label: 'Cara Kerja' },
+  { id: 'fitur', label: 'Fitur' },
+  { id: 'faq', label: 'Pertanyaan' },
 ]
 
 export default function LandingPage() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
+
+  const scrollToSection = useCallback((sectionId) => {
+    setMobileMenuOpen(false)
+    const target = document.getElementById(sectionId)
+    if (!target) return
+    const headerOffset = 64
+    const top = target.getBoundingClientRect().top + window.scrollY - headerOffset
+    window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' })
+  }, [])
 
   useEffect(() => {
     if (!mobileMenuOpen) return undefined
@@ -28,36 +37,44 @@ export default function LandingPage() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="min-h-screen flex flex-col bg-[#0f072e] text-white">
-        {/* Navbar menyatu dengan langit malam hero */}
-        <header className="sticky top-0 z-40 bg-[#110738]/95 backdrop-blur-md border-b border-indigo-400/15 text-white">
+      <div className="min-h-screen flex flex-col bg-[#0C0733] text-white">
+        {/* Navbar ringkas & proporsional menyatu dengan langit malam hero */}
+        <header className="sticky top-0 z-40 bg-[#0C0733]/80 backdrop-blur-md border-b border-white/8 text-white">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
             <Link
               to="/"
-              className="flex items-center gap-2.5 font-bold text-lg tracking-tight focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300 rounded-lg px-1"
+              aria-label="FocusBoard Beranda"
+              className="flex items-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300 rounded-lg px-1 py-1"
             >
-              <span className="h-9 w-9 rounded-xl bg-[#f5c542] text-[#140a42] flex items-center justify-center shadow-sm">
-                <CheckSquare className="h-5 w-5" aria-hidden="true" />
-              </span>
-              <span>FocusBoard</span>
+              <img
+                src="/logo-horizontal-dark.png"
+                alt="FocusBoard"
+                width={168}
+                height={32}
+                className="h-8 w-auto object-contain"
+              />
             </Link>
 
-            <nav className="hidden md:flex items-center gap-7" aria-label="Navigasi utama">
+            <nav className="hidden md:flex items-center gap-8" aria-label="Navigasi utama">
               {NAV_LINKS.map((item) => (
                 <a
-                  key={item.href}
-                  href={item.href}
-                  className="text-sm font-medium text-indigo-100 hover:text-[#f5c542] transition-colors py-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300 rounded-md px-1"
+                  key={item.id}
+                  href={`#${item.id}`}
+                  onClick={(e) => {
+                    e.preventDefault()
+                    scrollToSection(item.id)
+                  }}
+                  className="text-sm font-semibold text-[#E4E0FF] hover:text-[#F6C945] transition-colors py-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300 rounded-md px-1"
                 >
                   {item.label}
                 </a>
               ))}
             </nav>
 
-            <div className="hidden md:flex items-center gap-2.5">
+            <div className="hidden md:flex items-center gap-4">
               <Link
                 to="/login"
-                className="inline-flex items-center justify-center h-11 px-4 rounded-xl text-sm font-medium text-indigo-100 hover:text-white hover:bg-white/10 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300"
+                className="inline-flex items-center justify-center text-sm font-semibold text-[#E4E0FF] hover:text-[#F6C945] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300 rounded-md px-2 py-2"
               >
                 Masuk
               </Link>
@@ -65,7 +82,7 @@ export default function LandingPage() {
               <motion.div whileHover={{ y: -1 }} whileTap={{ scale: 0.97 }}>
                 <Link
                   to="/register"
-                  className="inline-flex items-center justify-center h-11 px-5 rounded-xl bg-[#f5c542] hover:bg-[#f7cf5e] text-[#140a42] text-sm font-semibold shadow-[0_3px_0_#b98916] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300"
+                  className="inline-flex items-center justify-center h-10 px-5 rounded-xl bg-[#F6C945] hover:bg-[#FFD65C] text-[#1A1250] text-sm font-bold shadow-[0_3px_0_#C99A14] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300"
                 >
                   Mulai Gratis
                 </Link>
@@ -98,15 +115,18 @@ export default function LandingPage() {
                 animate={{ height: 'auto', opacity: 1 }}
                 exit={{ height: 0, opacity: 0 }}
                 transition={{ duration: 0.22 }}
-                className="md:hidden overflow-hidden border-t border-indigo-400/20 bg-[#150945]"
+                className="md:hidden overflow-hidden border-t border-white/10 bg-[#120A45]"
               >
                 <div className="px-4 py-4 space-y-2">
                   {NAV_LINKS.map((item) => (
                     <a
-                      key={item.href}
-                      href={item.href}
-                      onClick={() => setMobileMenuOpen(false)}
-                      className="flex items-center h-11 px-3 rounded-xl text-sm font-medium text-indigo-100 hover:bg-white/10"
+                      key={item.id}
+                      href={`#${item.id}`}
+                      onClick={(e) => {
+                        e.preventDefault()
+                        scrollToSection(item.id)
+                      }}
+                      className="flex items-center h-11 px-3 rounded-xl text-sm font-semibold text-[#E4E0FF] hover:bg-white/10"
                     >
                       {item.label}
                     </a>
@@ -115,14 +135,14 @@ export default function LandingPage() {
                     <Link
                       to="/login"
                       onClick={() => setMobileMenuOpen(false)}
-                      className="flex items-center justify-center h-11 rounded-xl border border-indigo-300/30 text-sm font-medium text-white hover:bg-white/10"
+                      className="flex items-center justify-center h-11 rounded-xl border border-white/25 text-sm font-semibold text-white hover:bg-white/10"
                     >
                       Masuk
                     </Link>
                     <Link
                       to="/register"
                       onClick={() => setMobileMenuOpen(false)}
-                      className="flex items-center justify-center h-11 rounded-xl bg-[#f5c542] text-[#140a42] text-sm font-semibold"
+                      className="flex items-center justify-center h-11 rounded-xl bg-[#F6C945] text-[#1A1250] text-sm font-bold"
                     >
                       Mulai Gratis
                     </Link>
@@ -134,14 +154,18 @@ export default function LandingPage() {
         </header>
 
         <main className="flex-1">
-          <HeroScene />
+          <HeroScene onNavigate={scrollToSection} />
 
           <WorkflowShowcase />
 
-          {/* Seksi Fitur dengan Komposisi Variatif dalam Palet Indigo Gelap */}
+          {/* Seksi Fitur menyambung mulus dengan gaya kartu glass-indigo seperti hero */}
           <section
             id="fitur"
-            className="py-16 sm:py-24 bg-[#14093d] border-y border-indigo-400/15"
+            style={{
+              background:
+                'radial-gradient(600px 360px at 82% 30%, rgba(124,92,255,0.22), transparent 65%), linear-gradient(180deg, #1A105C 0%, #140B4B 50%, #191059 100%)',
+            }}
+            className="py-16 sm:py-24"
           >
             <div className="max-w-6xl mx-auto px-4 sm:px-6 space-y-8">
               <motion.div
@@ -151,7 +175,7 @@ export default function LandingPage() {
                 transition={{ duration: 0.45 }}
                 className="max-w-2xl"
               >
-                <h2 className="text-2xl sm:text-4xl font-bold tracking-tight text-white">
+                <h2 className="text-2xl sm:text-4xl font-extrabold tracking-tight text-white">
                   Dirancang untuk menyelesaikan pekerjaan, bukan sekadar mencatatnya.
                 </h2>
               </motion.div>
@@ -162,17 +186,22 @@ export default function LandingPage() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.2 }}
                 transition={{ duration: 0.45 }}
-                className="rounded-3xl border border-indigo-400/20 bg-[#1b0e52] p-6 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center"
+                style={{
+                  background:
+                    'linear-gradient(160deg, rgba(40,28,140,0.78), rgba(22,14,88,0.88))',
+                  boxShadow: '0 20px 50px rgba(5,2,30,0.4)',
+                }}
+                className="rounded-3xl border border-white/18 p-6 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center"
               >
                 <div className="lg:col-span-7 space-y-3">
-                  <div className="inline-flex items-center gap-2 text-xs font-semibold text-[#f5c542]">
+                  <div className="inline-flex items-center gap-2 text-xs font-bold text-[#F6C945]">
                     <Timer className="h-4 w-4" aria-hidden="true" />
                     <span>Timer Fokus Pomodoro</span>
                   </div>
                   <h3 className="text-xl sm:text-2xl font-bold text-white">
                     Satu timer aktif yang ikut ke mana pun kamu berpindah halaman.
                   </h3>
-                  <p className="text-sm sm:text-base text-indigo-100/85 leading-relaxed">
+                  <p className="text-sm sm:text-base text-[#D2CDF7] leading-relaxed">
                     Mulai fokus dari modal tugas mana saja. FocusBar tetap tampil di seluruh
                     halaman aplikasi, berpindah otomatis ke mode istirahat setelah sesi selesai,
                     dan menyimpan durasi kerja ke database.
@@ -180,12 +209,18 @@ export default function LandingPage() {
                 </div>
 
                 <div className="lg:col-span-5">
-                  <div className="rounded-2xl bg-[#271575] border border-indigo-300/25 text-white p-4 flex items-center justify-between gap-4 shadow-lg">
+                  <div
+                    style={{
+                      background:
+                        'linear-gradient(135deg, rgba(124,92,255,0.42), rgba(70,48,190,0.42))',
+                    }}
+                    className="rounded-2xl border border-[#F6C945]/40 text-white p-4 flex items-center justify-between gap-4 shadow-lg"
+                  >
                     <div className="min-w-0">
-                      <p className="text-[11px] font-medium text-[#f5c542]">Sedang Fokus</p>
+                      <p className="text-[11px] font-bold text-[#F6C945]">Sedang Fokus</p>
                       <p className="text-sm font-semibold truncate">Implementasi API Proyek</p>
                     </div>
-                    <span className="font-mono text-xl font-bold tabular-nums text-[#f5c542] shrink-0">
+                    <span className="text-xl font-extrabold tabular-nums text-[#F6C945] shrink-0">
                       18:42
                     </span>
                   </div>
@@ -199,16 +234,20 @@ export default function LandingPage() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, amount: 0.2 }}
                   transition={{ duration: 0.45, delay: 0.05 }}
-                  className="rounded-3xl border border-indigo-400/20 bg-[#1b0e52] p-6 sm:p-8 space-y-4"
+                  style={{
+                    background:
+                      'linear-gradient(160deg, rgba(40,28,140,0.72), rgba(22,14,88,0.85))',
+                  }}
+                  className="rounded-3xl border border-white/18 p-6 sm:p-8 space-y-4 shadow-[0_16px_40px_rgba(5,2,30,0.35)]"
                 >
-                  <div className="inline-flex items-center gap-2 text-xs font-semibold text-indigo-300">
+                  <div className="inline-flex items-center gap-2 text-xs font-bold text-[#A78BFA]">
                     <Kanban className="h-4 w-4" aria-hidden="true" />
                     <span>Kanban dan Subtugas</span>
                   </div>
                   <h3 className="text-xl font-bold text-white">
                     Seret kartu antar kolom tanpa jeda.
                   </h3>
-                  <p className="text-sm sm:text-base text-indigo-100/85 leading-relaxed">
+                  <p className="text-sm sm:text-base text-[#D2CDF7] leading-relaxed">
                     Pindahkan tugas antara To Do, Doing, dan Done dengan drag and drop. Tambahkan
                     checklist subtugas, filter prioritas, dan lihat penanda Terlambat secara
                     otomatis bila melewati deadline.
@@ -220,16 +259,20 @@ export default function LandingPage() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, amount: 0.2 }}
                   transition={{ duration: 0.45, delay: 0.1 }}
-                  className="rounded-3xl border border-indigo-400/20 bg-[#1b0e52] p-6 sm:p-8 space-y-4"
+                  style={{
+                    background:
+                      'linear-gradient(160deg, rgba(40,28,140,0.72), rgba(22,14,88,0.85))',
+                  }}
+                  className="rounded-3xl border border-white/18 p-6 sm:p-8 space-y-4 shadow-[0_16px_40px_rgba(5,2,30,0.35)]"
                 >
-                  <div className="inline-flex items-center gap-2 text-xs font-semibold text-emerald-300">
+                  <div className="inline-flex items-center gap-2 text-xs font-bold text-[#6EE7B7]">
                     <Flame className="h-4 w-4" aria-hidden="true" />
                     <span>Statistik dan Streak</span>
                   </div>
                   <h3 className="text-xl font-bold text-white">
                     Ketahui ke mana waktumu terpakai tiap minggu.
                   </h3>
-                  <p className="text-sm sm:text-base text-indigo-100/85 leading-relaxed">
+                  <p className="text-sm sm:text-base text-[#D2CDF7] leading-relaxed">
                     Dashboard menampilkan tugas deadline hari ini, daftar tugas yang sedang
                     dikerjakan, grafik fokus 7 hari terakhir, pembagian waktu per proyek, dan
                     streak harian.
@@ -241,8 +284,14 @@ export default function LandingPage() {
 
           <FaqSection />
 
-          {/* Penutup CTA bernuansa Twilight Indigo */}
-          <section className="py-16 sm:py-20 bg-gradient-to-br from-[#160a47] via-[#261373] to-[#341c8c] text-white border-t border-indigo-400/15">
+          {/* Penutup CTA menyambung mulus ke warna dasar langit malam */}
+          <section
+            style={{
+              background:
+                'radial-gradient(560px 300px at 50% 50%, rgba(124,92,255,0.24), transparent 70%), linear-gradient(180deg, #120A44 0%, #0C0733 100%)',
+            }}
+            className="py-16 sm:py-20 text-white"
+          >
             <motion.div
               initial={{ opacity: 0, y: 18 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -250,10 +299,10 @@ export default function LandingPage() {
               transition={{ duration: 0.45 }}
               className="max-w-4xl mx-auto px-4 sm:px-6 text-center space-y-6"
             >
-              <h2 className="text-3xl sm:text-4xl font-bold tracking-tight">
+              <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight">
                 Satu papan untuk semua proyekmu.
               </h2>
-              <p className="text-base sm:text-lg text-indigo-100/90 max-w-xl mx-auto">
+              <p className="text-base sm:text-lg text-[#D2CDF7] max-w-xl mx-auto">
                 Buat akun dengan email, siapkan proyek pertamamu, dan mulai sesi fokus 25 menit
                 hari ini.
               </p>
@@ -261,14 +310,14 @@ export default function LandingPage() {
                 <motion.div whileHover={{ y: -2 }} whileTap={{ scale: 0.97 }} className="w-full sm:w-auto">
                   <Link
                     to="/register"
-                    className="inline-flex w-full sm:w-auto items-center justify-center rounded-xl bg-[#f5c542] hover:bg-[#f7cf5e] text-[#140a42] font-semibold px-7 py-3.5 text-base shadow-[0_6px_0_#b98916] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300"
+                    className="inline-flex w-full sm:w-auto items-center justify-center rounded-xl bg-[#F6C945] hover:bg-[#FFD65C] text-[#1A1250] font-bold px-7 py-3.5 text-base shadow-[0_5px_0_#C99A14] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300"
                   >
                     Buat Akun Gratis
                   </Link>
                 </motion.div>
                 <Link
                   to="/login"
-                  className="inline-flex w-full sm:w-auto items-center justify-center rounded-xl border border-indigo-300/35 bg-white/10 hover:bg-white/15 text-white font-semibold px-7 py-3.5 text-base transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-300"
+                  className="inline-flex w-full sm:w-auto items-center justify-center rounded-xl border border-white/28 bg-white/6 hover:bg-white/12 text-white font-bold px-7 py-3.5 text-base shadow-[0_5px_0_rgba(8,4,40,0.6)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-300"
                 >
                   Masuk ke Akun
                 </Link>
@@ -277,22 +326,26 @@ export default function LandingPage() {
           </section>
         </main>
 
-        <footer className="border-t border-indigo-400/15 bg-[#0c0626] py-8">
-          <div className="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-indigo-200/80">
-            <p className="font-medium text-indigo-100">
+        <footer className="border-t border-white/8 bg-[#0C0733] py-8">
+          <div className="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#D2CDF7]/80">
+            <p className="font-semibold text-white">
               FocusBoard. Kanban, Timer Fokus, dan Statistik Produktivitas.
             </p>
             <div className="flex items-center gap-5">
-              <a href="#cara-kerja" className="hover:text-[#f5c542] transition-colors">
-                Cara Kerja
-              </a>
-              <a href="#fitur" className="hover:text-[#f5c542] transition-colors">
-                Fitur
-              </a>
-              <a href="#faq" className="hover:text-[#f5c542] transition-colors">
-                Pertanyaan
-              </a>
-              <Link to="/login" className="hover:text-[#f5c542] transition-colors">
+              {NAV_LINKS.map((item) => (
+                <a
+                  key={item.id}
+                  href={`#${item.id}`}
+                  onClick={(e) => {
+                    e.preventDefault()
+                    scrollToSection(item.id)
+                  }}
+                  className="hover:text-[#F6C945] transition-colors"
+                >
+                  {item.label}
+                </a>
+              ))}
+              <Link to="/login" className="hover:text-[#F6C945] transition-colors">
                 Masuk
               </Link>
             </div>

@@ -14,7 +14,7 @@ export default function FocusBar() {
     <div
       role="region"
       aria-label="Timer fokus aktif"
-      className={`fixed bottom-0 inset-x-0 z-30 lg:static border-t lg:border-t-0 lg:border-b px-4 py-2.5 text-white transition-colors ${
+      className={`fixed bottom-16 inset-x-0 z-30 lg:static border-t lg:border-t-0 lg:border-b px-4 py-2.5 text-white transition-colors ${
         isBreak
           ? 'bg-emerald-700 border-emerald-500/40'
           : 'bg-[#271575] border-indigo-400/25'
@@ -34,7 +34,7 @@ export default function FocusBar() {
         </div>
 
         <div className="flex items-center gap-3 shrink-0">
-          <span className="font-mono text-base font-bold tabular-nums text-[#f5c542]">
+          <span className="text-base font-bold tabular-nums text-[#f5c542]">
             {formatMMSS(remainingSec)}
           </span>
           <Button
