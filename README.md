@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="public/logo-horizontal-dark.png" alt="FocusBoard Logo" width="300" />
+  <img src="public/logo-readme.png" alt="FocusBoard Logo" width="340" />
 
   <p>
     <strong>Papan Kanban per proyek, Timer Fokus Pomodoro, dan Statistik Produktivitas dalam satu ruang kerja.</strong>
