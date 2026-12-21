@@ -14,7 +14,7 @@ export default function KanbanColumn({ status, title, tasks, onTaskClick }) {
   return (
     <section
       aria-label={`Kolom ${title}`}
-      className={`flex-1 min-w-72 flex flex-col rounded-3xl border border-[#2f2380] bg-[#120a35] p-3.5 transition-colors ${
+      className={`min-w-0 flex flex-col rounded-3xl border border-[#2f2380] bg-[#120a35] p-3.5 transition-colors ${
         isDoneColumn ? 'opacity-85' : ''
       } ${isOver ? 'ring-2 ring-[#f5c542]/70 bg-[#1a1150]' : ''}`}
     >
@@ -29,9 +29,9 @@ export default function KanbanColumn({ status, title, tasks, onTaskClick }) {
         items={tasks.map((t) => t.id)}
         strategy={verticalListSortingStrategy}
       >
-        <div ref={setNodeRef} className="flex-1 min-h-36 space-y-2.5">
+        <div ref={setNodeRef} className="flex-1 min-h-24 md:min-h-36 space-y-2.5">
           {tasks.length === 0 ? (
-            <div className="h-28 rounded-xl border-2 border-dashed border-indigo-400/25 flex items-center justify-center text-xs text-indigo-300/60">
+            <div className="h-24 md:h-28 rounded-xl border-2 border-dashed border-indigo-400/25 flex items-center justify-center text-xs text-indigo-300/60">
               Tarik tugas ke sini
             </div>
           ) : (

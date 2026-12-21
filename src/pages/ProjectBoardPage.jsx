@@ -196,15 +196,15 @@ export default function ProjectBoardPage() {
       </div>
 
       {tasksLoading ? (
-        <div className="flex gap-4 overflow-x-auto pb-4">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           {[1, 2, 3].map((col) => (
             <div
               key={col}
-              className="flex-1 min-w-72 h-64 rounded-2xl border border-indigo-400/20 bg-[#1b0e52]/60 p-3 animate-pulse space-y-3"
+              className="h-48 md:h-64 rounded-3xl border border-[#2f2380] bg-[#120a35] p-3.5 animate-pulse space-y-3"
             >
-              <div className="h-4 w-24 rounded bg-[#241468]" />
-              <div className="h-16 rounded-xl bg-[#241468]" />
-              <div className="h-16 rounded-xl bg-[#241468]" />
+              <div className="h-4 w-24 rounded bg-[#1a1150]" />
+              <div className="h-16 rounded-2xl bg-[#1a1150]" />
+              <div className="h-16 rounded-2xl bg-[#1a1150]" />
             </div>
           ))}
         </div>
