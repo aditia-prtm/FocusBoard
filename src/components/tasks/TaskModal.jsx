@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Trash2 } from 'lucide-react'
+import { ChevronDown, Trash2 } from 'lucide-react'
 import { PRIORITY } from '../../utils/constants.js'
 import Button from '../ui/Button.jsx'
 import ConfirmDialog from '../ui/ConfirmDialog.jsx'
@@ -66,16 +66,22 @@ function TaskForm({ task, onClose, onSave, onRequestDelete, saving }) {
             >
               Prioritas
             </label>
-            <select
-              id="task-priority"
-              value={priority}
-              onChange={(e) => setPriority(e.target.value)}
-              className="w-full rounded-xl border border-indigo-400/25 px-3 py-2 text-sm bg-[#14093d] text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300"
-            >
-              <option value={PRIORITY.LOW}>Rendah</option>
-              <option value={PRIORITY.MEDIUM}>Sedang</option>
-              <option value={PRIORITY.HIGH}>Tinggi</option>
-            </select>
+            <div className="relative">
+              <select
+                id="task-priority"
+                value={priority}
+                onChange={(e) => setPriority(e.target.value)}
+                className="w-full appearance-none rounded-xl border border-indigo-400/25 pl-3.5 pr-10 py-2.5 text-sm bg-[#14093d] text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300"
+              >
+                <option value={PRIORITY.LOW}>Rendah</option>
+                <option value={PRIORITY.MEDIUM}>Sedang</option>
+                <option value={PRIORITY.HIGH}>Tinggi</option>
+              </select>
+              <ChevronDown
+                className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 h-4 w-4 text-indigo-200/80"
+                aria-hidden="true"
+              />
+            </div>
           </div>
 
           <div className="space-y-1.5">

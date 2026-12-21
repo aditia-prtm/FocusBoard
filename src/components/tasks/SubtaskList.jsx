@@ -78,7 +78,7 @@ export default function SubtaskList({ taskId }) {
                           is_done: e.target.checked,
                         })
                       }
-                      className="h-4 w-4 rounded border-indigo-400/40 bg-[#14093d] text-[#f5c542] focus:ring-amber-300 shrink-0"
+                      className="h-4 w-4 rounded border-indigo-400/40 accent-[#f5c542] cursor-pointer shrink-0"
                     />
                     <span
                       className={`text-sm truncate ${
