@@ -2,7 +2,7 @@ import { useState } from 'react'
 import {
   DndContext,
   DragOverlay,
-  PointerSensor,
+  MouseSensor,
   TouchSensor,
   closestCorners,
   useSensor,
@@ -23,11 +23,11 @@ export default function KanbanBoard({ tasks, onMoveTask, onTaskClick }) {
   const [activeTask, setActiveTask] = useState(null)
 
   const sensors = useSensors(
-    useSensor(PointerSensor, {
+    useSensor(MouseSensor, {
       activationConstraint: { distance: 5 },
     }),
     useSensor(TouchSensor, {
-      activationConstraint: { delay: 150, tolerance: 5 },
+      activationConstraint: { delay: 120, tolerance: 8 },
     })
   )
 
@@ -108,7 +108,7 @@ export default function KanbanBoard({ tasks, onMoveTask, onTaskClick }) {
       onDragEnd={handleDragEnd}
       onDragCancel={handleDragCancel}
     >
-      <div className="flex gap-4 overflow-x-auto pb-4 items-stretch">
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-4 items-start">
         {COLUMNS.map((col) => {
           const columnTasks = tasks
             .filter((t) => t.status === col.status)
