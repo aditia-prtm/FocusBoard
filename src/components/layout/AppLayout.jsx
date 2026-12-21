@@ -176,7 +176,7 @@ export default function AppLayout() {
           <FocusBar />
 
           <main
-            className={`relative z-10 flex-1 w-full max-w-[1080px] mx-auto px-4 pt-2 sm:px-6 lg:px-10 lg:py-9 ${
+            className={`relative z-10 flex-1 w-full max-w-[1080px] mx-auto px-4 pt-5 sm:px-6 sm:pt-7 lg:px-10 lg:py-9 ${
               isRunning ? 'pb-44 lg:pb-24' : 'pb-28 lg:pb-24'
             }`}
           >
